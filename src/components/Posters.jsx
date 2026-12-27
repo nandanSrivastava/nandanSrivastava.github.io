@@ -10,7 +10,7 @@ function Lead({ children, tools, links }) {
         <p className="tools">{tools}</p>
         <div className="actions">
           {links.map(([label, href], i) => (
-            <a key={href} className={`btn ${i ? 'btn-line' : 'btn-main'}`} href={href} target="_blank" rel="noreferrer">
+            <a key={href} className={`btn ${i ? 'btn-line' : ''}`} href={href} target="_blank" rel="noreferrer">
               {label}
             </a>
           ))}
@@ -22,9 +22,9 @@ function Lead({ children, tools, links }) {
 
 export function Chatter() {
   return (
-    <section className="poster chatter" aria-labelledby="chatter-h">
+    <section className="project chatter" aria-labelledby="chatter-h">
       <div className="wrap">
-        <h2 className="giant" id="chatter-h">Chatter</h2>
+        <h2 id="chatter-h">Chatter</h2>
         <Lead
           tools="React, Node.js, Express, Socket.IO, MongoDB"
           links={[
@@ -35,17 +35,17 @@ export function Chatter() {
           see who’s online, and I wrote everything behind it: accounts, sign-in, stored
           conversations and the live connection.
         </Lead>
+        <img className="shot" src={chatter} width="1700" height="1062" loading="lazy" alt="Chatter with a list of people and an open conversation, using sample messages" />
       </div>
-      <img className="bleed" src={chatter} width="1700" height="1062" loading="lazy" alt="Chatter with a list of people and an open conversation, using sample messages" />
     </section>
   )
 }
 
 export function Zestro() {
   return (
-    <section className="poster zestro" aria-labelledby="zestro-h">
+    <section className="project zestro" aria-labelledby="zestro-h">
       <div className="wrap">
-        <h2 className="giant" id="zestro-h">Zestro</h2>
+        <h2 id="zestro-h">Zestro</h2>
         <Lead tools="Next.js, MongoDB, Formik" links={[['Visit Zestro', 'https://zestro-ten.vercel.app']]}>
           The launch site for a restaurant management product. It shows owners what’s coming
           and what it costs, builds the waitlist, and signs up restaurants in India and Nepal

@@ -8,9 +8,9 @@ import BrandTryout from './BrandTryout'
 
 export default function Cinema() {
   return (
-    <section className="poster cinema" id="work" aria-labelledby="cinema-h">
+    <section className="project cinema" id="work" aria-labelledby="cinema-h">
       <div className="wrap">
-        <h2 className="giant" id="cinema-h">Screenwala</h2>
+        <h2 id="cinema-h">Screenwala</h2>
         <div className="lead">
           <p>
             My ticketing product for cinemas, sold under your cinema’s own name. Moviegoers
@@ -19,7 +19,7 @@ export default function Cinema() {
           </p>
           <div>
             <p className="tools">Next.js, TypeScript, Supabase, Razorpay, Capacitor</p>
-            <a className="btn btn-paper" href={links.demo}>Ask for a demo</a>
+            <a className="btn" href={links.demo}>Ask for a demo</a>
           </div>
         </div>
 
@@ -62,7 +62,7 @@ export default function Cinema() {
               Revenue, seats on hold, refunds, showtimes, movies and staff accounts, with a
               log of who changed what.
             </p>
-            <a className="btn btn-paper" href={links.demo}>Ask for a demo</a>
+            <a className="btn" href={links.demo}>Ask for a demo</a>
           </div>
           <img className="desk" src={admin} width="1600" height="1060" loading="lazy" alt="Owner’s dashboard with revenue, tickets sold, seat holds and refunds, using sample data" />
         </div>

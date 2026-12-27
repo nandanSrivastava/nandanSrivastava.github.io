@@ -19,7 +19,7 @@ export default function Contact() {
         <h2>Have something to build? Write to me.</h2>
         <a className="email" href={`mailto:${links.email}`}>{links.email}</a>
         <div className="actions">
-          <button className="btn btn-paper" type="button" onClick={copy}>Copy email</button>
+          <button className="btn" type="button" onClick={copy}>Copy email</button>
           <span role="status">{status}</span>
         </div>
         <ul className="social">
