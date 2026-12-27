@@ -18,7 +18,7 @@ npm run build    # build to dist/
 | Links and tools | `src/content.js` |
 | Screenwala, the white-label cinema product | `src/components/Cinema.jsx` |
 | Its live rebranding demo | `src/components/BrandTryout.jsx`, `src/components/SeatPicker.jsx` |
-| Valmiki Vihar, Chatter and Zestro | `src/components/Posters.jsx` |
+| Chatter and Zestro | `src/components/Posters.jsx` |
 | About text | `src/components/About.jsx` |
 | Colours, type and layout | `src/index.css` |
 

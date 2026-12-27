@@ -1,6 +1,6 @@
 import Hero from './components/Hero'
 import Cinema from './components/Cinema'
-import { Chatter, ValmikiVihar, Zestro } from './components/Posters'
+import { Chatter, Zestro } from './components/Posters'
 import About from './components/About'
 import Contact from './components/Contact'
 
@@ -11,7 +11,6 @@ export default function App() {
       <Hero />
       <main>
         <Cinema />
-        <ValmikiVihar />
         <Chatter />
         <Zestro />
         <About />

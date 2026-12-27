@@ -150,10 +150,6 @@ h2 {
 .cinema { --focus: #fff; --frame: var(--marigold); background: var(--curtain); color: #fff; }
 .cinema .giant { color: var(--marigold); }
 .cinema .tools { color: #f3cfdb; }
-.valmiki { --focus: var(--marigold); --frame: #fff; background: #0b4d37; color: #fff; }
-.valmiki .tools { color: #cfe6dd; }
-.valmiki .btn-main { background: #fff; border-color: #fff; color: var(--ink); }
-.valmiki .btn-main:hover { background: var(--marigold); border-color: var(--marigold); }
 .chatter { background: #cdbcff; padding-bottom: 0; }
 .chatter .tools, .zestro .tools { color: var(--ink); }
 .chatter .bleed { width: min(92%, 1500px); margin: clamp(40px, 5vw, 80px) 0 0 auto; border-radius: 14px 0 0 0; }

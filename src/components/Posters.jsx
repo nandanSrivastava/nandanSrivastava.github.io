@@ -1,5 +1,3 @@
-import valmiki from '../assets/valmiki.webp'
-import valmikiPhone from '../assets/valmiki-phone.webp'
 import chatter from '../assets/chatter.webp'
 import zestro from '../assets/zestro.webp'
 import zestroSignup from '../assets/zestro-signup.webp'
@@ -19,25 +17,6 @@ function Lead({ children, tools, links }) {
         </div>
       </div>
     </div>
-  )
-}
-
-export function ValmikiVihar() {
-  return (
-    <section className="poster valmiki" aria-labelledby="valmiki-h">
-      <div className="wrap">
-        <h2 className="giant" id="valmiki-h">Valmiki Vihar</h2>
-        <Lead tools="Next.js, Framer Motion" links={[['Visit Valmiki Vihar', 'https://valmiki-vihar.vercel.app']]}>
-          The online home of a tour company at Valmiki Tiger Reserve. Travellers explore the
-          forest, compare packages and prices, browse the photo gallery, and send their
-          booking request straight to WhatsApp.
-        </Lead>
-        <div className="screens">
-          <img className="desk" src={valmiki} width="1800" height="1125" loading="lazy" alt="Valmiki Vihar home page with misty forest hills" />
-          <img className="phone" src={valmikiPhone} width="640" height="1262" loading="lazy" alt="Tour packages with prices on a phone" />
-        </div>
-      </div>
-    </section>
   )
 }
 
