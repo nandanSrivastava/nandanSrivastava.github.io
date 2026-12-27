@@ -6,7 +6,7 @@
   "homepage": "https://nandanSrivastava.github.io/",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",

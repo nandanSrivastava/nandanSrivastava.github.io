@@ -8,7 +8,7 @@ The site at [nandansrivastava.github.io](https://nandansrivastava.github.io/), b
 npm install
 npm run dev      # local preview while editing
 npm run lint     # check the code
-npm run build    # build to dist/
+npm run build    # build to dist/, with the content written into index.html
 ```
 
 ## Edit it
@@ -25,6 +25,7 @@ npm run build    # build to dist/
 | Menu bar | `src/components/Nav.jsx` |
 | About text | `src/components/About.jsx`, with the skills in `src/content.js` |
 | Colours, type and layout | `src/index.css` |
+| Title, description and other details for search engines | `index.html`, `public/robots.txt`, `public/sitemap.xml` |
 
 ## Publish it
 

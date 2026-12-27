@@ -21,7 +21,7 @@ export default function Hero() {
 
   return (
     <header className="hero" id="top" data-lights="stage" data-c="Hero" ref={hero}>
-      <Source />
+      {inspect && <Source />}
       <div className="wrap guides" aria-hidden="true">
         {Array.from({ length: 12 }, (_, i) => <i key={i} />)}
       </div>
@@ -46,7 +46,7 @@ export default function Hero() {
         </div>
         <div className="portrait">
           <div className="photo" data-measure="img">
-            <img src={photo} width="440" height="456" fetchPriority="high" alt="Nandan, smiling" />
+            <img src={photo} width="440" height="456" {...{ fetchpriority: 'high' }} alt="Nandan Kumar, full-stack software engineer" />
           </div>
         </div>
         <Inspector area={area} />

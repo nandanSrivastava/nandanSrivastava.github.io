@@ -73,11 +73,11 @@ export default function Chatter() {
     <section className="chatter" data-c="Chatter" aria-labelledby="chatter-h">
       <div className="wrap chatter-grid">
         <div className="title">
-          <h2 id="chatter-h">Chatter</h2>
+          <h2 id="chatter-h">Chatter <span className="what">Real-time chat application</span></h2>
           <p>
-            A real-time chat application. I developed both the React front end and the Node.js
-            back end, including user authentication, REST APIs, message storage, online status
-            and instant message delivery over Socket.IO.
+            I developed this messaging app from front end to back end: a React interface, REST APIs
+            in Node.js and Express, secure user authentication, MongoDB storage, and instant
+            message delivery with Socket.IO.
           </p>
           <p className="tools">Tech stack: React, Node.js, Express, Socket.IO and MongoDB.</p>
           <a className="btn" href="https://chatter-frontend-five.vercel.app" target="_blank" rel="noreferrer">Open Chatter</a>

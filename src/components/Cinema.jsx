@@ -10,23 +10,23 @@ import BrandTryout from './BrandTryout'
 
 const STEPS = [
   {
-    title: 'Seat selection',
-    text: 'Customers choose from a seat map of the actual auditorium. Selected seats are locked for 8 minutes while they complete the payment.',
+    title: 'Online booking system development',
+    text: 'I built a mobile-friendly booking flow with an interactive seat map. Seats are locked during checkout, and the database prevents double bookings.',
     image: { src: phone, width: 640, height: 1385, alt: 'Seat map on a phone, in red for a sample cinema called Gulmohar' },
   },
   {
-    title: 'Online payment and QR ticket',
-    text: 'Razorpay processes the payment into the cinema’s own account, and the customer receives a QR-code ticket with the cinema’s logo.',
+    title: 'Payment gateway integration',
+    text: 'I integrated Razorpay with secure, verified webhooks. After payment, the system generates a branded ticket with a QR code and emails it to the customer.',
     image: { src: ticket, width: 760, height: 1255, alt: 'Ticket for a sample cinema called Suraj, with a QR code, date, time and seats' },
   },
   {
-    title: 'Box office and gate validation',
-    text: 'Staff sell tickets at the box office from the same seat map and validate every ticket at the gate with the built-in QR scanner.',
+    title: 'Point-of-sale app with QR code scanner',
+    text: 'I developed a web-based point-of-sale app where staff sell tickets for cash and scan QR codes at the entrance, using the phone’s camera.',
     image: { src: counter, width: 760, height: 1330, alt: 'Box office screen for issuing tickets, with a gate scanner tab' },
   },
   {
-    title: 'Admin dashboard',
-    text: 'Revenue, seat holds, refunds, showtimes, movies and staff accounts are managed in one place, with an audit log of administrative changes.',
+    title: 'Admin dashboard development',
+    text: 'I created a dashboard for revenue, refunds, schedules and staff accounts, with role-based access control and an audit log.',
     image: { src: admin, width: 1600, height: 1060, alt: 'Admin dashboard with revenue, tickets sold, seat holds and refunds, using sample data', wide: true },
   },
 ]
@@ -43,12 +43,12 @@ export default function Cinema() {
     <section className="cinema" data-c="Cinema" id="work" data-lights="off" aria-labelledby="cinema-h">
       <div className="wrap">
         <div className="title title-wide">
-          <h2 id="cinema-h">Screenwala</h2>
+          <h2 id="cinema-h">Screenwala <span className="what">Online ticket booking system</span></h2>
           <div>
             <p>
-              A white-label ticketing platform for cinemas. Customers book seats online, staff
-              sell and validate tickets at the venue, and administrators manage shows, pricing
-              and revenue from a central dashboard.
+              I designed and developed this white-label booking platform for cinemas. Customers book
+              and pay online, staff sell and scan tickets, and administrators manage shows,
+              pricing and revenue from one dashboard.
             </p>
             <a className="btn" href={links.demo}>Request a demo</a>
           </div>
@@ -64,9 +64,9 @@ export default function Cinema() {
 
       <div className="wrap">
         <dl className="facts">
-          <div><dt>Custom layouts</dt><dd>A seat map for each auditorium, with Classic and Premium pricing</dd></div>
-          <div><dt>Direct payments</dt><dd>Online payments settle in the cinema’s own Razorpay account</dd></div>
-          <div><dt>8-minute hold</dt><dd>Seats are reserved during checkout, then released automatically</dd></div>
+          <div><dt>White-label</dt><dd>One codebase, with separate branding and data for each client</dd></div>
+          <div><dt>Razorpay</dt><dd>Online payments go directly to the client’s own account</dd></div>
+          <div><dt>Real-time locking</dt><dd>Seats are held for 8 minutes during checkout, then released</dd></div>
           <div><dt>3 platforms</dt><dd>Web, Android and iOS from a single codebase</dd></div>
         </dl>
 

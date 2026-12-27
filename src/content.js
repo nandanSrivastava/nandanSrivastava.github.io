@@ -16,7 +16,7 @@ export const tools = [
 
 export const skills = [
   {
-    name: 'Frontend development',
+    name: 'Frontend development with React and Next.js',
     what: 'Responsive, accessible interfaces in React, Next.js and TypeScript, built for mobile and desktop.',
   },
   {
@@ -24,27 +24,27 @@ export const skills = [
     what: 'Interfaces whose layout and content are controlled by the backend, so updates reach users without a new release.',
   },
   {
-    name: 'Backend and API development',
+    name: 'Backend and REST API development',
     what: 'REST APIs in Node.js, Express and Next.js with secure authentication, role-based access control, and data models in MongoDB and PostgreSQL.',
   },
   {
-    name: 'Real-time features',
+    name: 'Real-time web applications',
     what: 'Instant messaging, online status and live updates over WebSockets with Socket.IO.',
   },
   {
-    name: 'Payments and bookings',
+    name: 'Payment and booking systems',
     what: 'Razorpay checkout with verified webhooks, refunds, time-limited reservations and QR-code tickets.',
   },
   {
-    name: 'Web and mobile from one codebase',
+    name: 'Web and mobile app development',
     what: 'Web applications packaged for Android and iOS with Capacitor.',
   },
   {
-    name: 'Forms and onboarding',
+    name: 'Registration and onboarding flows',
     what: 'Multi-step registration with input validation, including country-specific tax number formats.',
   },
   {
-    name: 'Testing and deployment',
+    name: 'Testing, CI/CD and deployment',
     what: 'Automated tests, accessibility checks, and CI/CD pipelines with GitHub Actions. This website is deployed that way.',
   },
 ]

@@ -26,12 +26,12 @@ export default function Zestro() {
     <section className="zestro" data-c="Zestro" data-lights="warm" aria-labelledby="zestro-h">
       <div className="wrap">
         <div className="title title-wide">
-          <h2 id="zestro-h">Zestro</h2>
+          <h2 id="zestro-h">Zestro <span className="what">Restaurant management website</span></h2>
           <div>
             <p>
-              The marketing website and onboarding flow for a restaurant management platform. It
-              presents features and pricing, collects waitlist sign-ups, and registers
-              restaurants in India and Nepal through a multi-step form.
+              I built this website with Next.js for a restaurant management platform. It presents
+              features and pricing, collects waitlist sign-ups, and registers restaurants in
+              India and Nepal through a multi-step form.
             </p>
             <a className="btn" href="https://zestro-ten.vercel.app" target="_blank" rel="noreferrer">Visit website</a>
           </div>
@@ -49,7 +49,7 @@ export default function Zestro() {
           </div>
 
           <form className="signup" onSubmit={(e) => e.preventDefault()}>
-            <h3>Restaurant registration</h3>
+            <h3>Multi-step registration form</h3>
             <fieldset>
               <legend>Country</legend>
               {COUNTRIES.map((c) => (

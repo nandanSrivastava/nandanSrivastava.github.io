@@ -6,7 +6,7 @@ export default function About() {
       <div className="wrap about-grid">
         <div className="about-head">
           <div className="about-stay">
-            <h2 id="about-h">I build products end to end</h2>
+            <h2 id="about-h">Full-stack web development, end to end</h2>
             <p>
               I’m a full-stack software engineer from Champaran, Bihar, with a B.Tech in Computer
               Science and Engineering. I take a product from the first screen to production:

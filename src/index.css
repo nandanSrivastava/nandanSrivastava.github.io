@@ -137,6 +137,7 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
   --tick: linear-gradient(#14161c 0 0);
   background: var(--tick) 0 0 / 18px 2px, var(--tick) 0 0 / 2px 18px, var(--tick) 100% 0 / 18px 2px, var(--tick) 100% 0 / 2px 18px, var(--tick) 0 100% / 18px 2px, var(--tick) 0 100% / 2px 18px, var(--tick) 100% 100% / 18px 2px, var(--tick) 100% 100% / 2px 18px;
   background-repeat: no-repeat; border: 1px solid #14161c2b; }
+.inspector:has(.measure:empty) { visibility: hidden; }
 .measure { position: absolute; right: -1px; bottom: 100%; padding-inline: 8px; background: #14161c; color: #fff; font: 500 0.8125rem/22px var(--code); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .portrait { grid-column: 8 / 13; align-self: end; padding-top: 40px; }
@@ -150,8 +151,7 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 @keyframes light { from { opacity: 0; } }
 
 /* With the switch on, the source of this very page shows behind it */
-.source { position: absolute; z-index: -2; inset: 0; overflow: hidden; perspective: 1600px; mask: linear-gradient(90deg, #0000 50%, #000 76%); opacity: 0; visibility: hidden; transition: opacity 0.6s, visibility 0s 0.6s; }
-[data-inspect] .source { opacity: 1; visibility: visible; transition-delay: 0s; }
+.source { position: absolute; z-index: -2; inset: 0; overflow: hidden; perspective: 1600px; mask: linear-gradient(90deg, #0000 50%, #000 76%); animation: light 0.6s ease-out backwards; }
 .source-tilt { position: absolute; right: -16%; top: -22%; width: 84%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: start; transform: rotateX(22deg) rotateY(-14deg) rotateZ(12deg); }
 .source pre { overflow: hidden; color: #9aa1b3; font: 400 0.9375rem/1.6 var(--code); translate: 0 calc(var(--s) * -160px); }
 .source pre:nth-child(2) { margin-top: -90px; translate: 0 calc(var(--s) * 160px); }
@@ -176,6 +176,7 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 
 /* Every project opens the same way: a name, what it is, where to go */
 .title { display: grid; justify-items: start; gap: 24px; max-width: 46rem; }
+.what { display: block; margin-top: 14px; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: var(--soft); }
 .title p:not(.tools) { font-size: clamp(1.1875rem, 1.05rem + 0.65vw, 1.5rem); line-height: 1.48; text-wrap: pretty; }
 
 .title-wide { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px clamp(40px, 7vw, 112px); }
@@ -185,7 +186,7 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 .cinema { padding-block: clamp(88px, 10vw, 152px) calc(var(--band) * 0.7); }
 .auditorium { --p: 0; position: relative; padding: clamp(40px, 5vw, 72px) var(--gutter) 0; perspective: 1400px; overflow: clip; }
 .big-screen { position: relative; width: 100%; max-width: 1180px; margin-inline: auto; border-radius: 10px; transform-origin: 50% 100%; transform: rotateX(calc((1 - var(--p)) * 32deg)) scale(calc(0.8 + var(--p) * 0.2)); filter: brightness(calc(0.45 + var(--p) * 0.65)); }
-.glow { position: absolute; left: 50%; top: 0; width: min(120%, 1500px); max-width: none; height: 100%; translate: -50% 4%; filter: blur(70px) saturate(2.2) brightness(2.4); opacity: calc(var(--p) * 0.55); }
+.glow { position: absolute; left: 50%; top: 0; width: min(120%, 1500px); max-width: none; height: 100%; object-fit: cover; translate: -50% 4%; filter: blur(70px) saturate(2.2) brightness(2.4); opacity: calc(var(--p) * 0.55); }
 .auditorium::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: clamp(40px, 5vw, 72px); background: linear-gradient(var(--bg), transparent); }
 .chairs {
   position: relative;

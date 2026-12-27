@@ -17,10 +17,10 @@ export default function BrandTryout() {
   return (
     <div className="scene">
       <div className="scene-text">
-        <h3>White-label branding</h3>
+        <h3>White-label web application</h3>
         <p>
-          The booking site, tickets and emails carry the cinema’s own name, logo and colours.
-          Enter a name and choose a colour to preview it.
+          The same codebase serves any number of clients, each with their own name, logo and
+          colours on the website, tickets and emails. Enter a name and choose a colour to preview it.
         </p>
         <div className="tryout">
           <label htmlFor="cinema-name">Cinema name</label>
