@@ -387,11 +387,6 @@ dd { margin: 0; }
   .about dl { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 379px) {
-  .nav-name { font-size: 1rem; }
-  .nav-places a { padding-inline: 5px; font-size: 0.9375rem; }
-}
-
 @media (max-width: 560px) {
   .nav-resume { display: none; }
   .nav-places { margin-right: -7px; }
@@ -404,6 +399,18 @@ dd { margin: 0; }
   .ticket:has(.ticket-count) { grid-template-columns: 1fr; gap: 8px; }
   .ticket-count { border: 0; padding: 0; }
   .hall-brand { flex-wrap: wrap; }
+}
+
+/* Leaves room for the wider stand-in font shown until ours has loaded */
+@media (max-width: 419px) {
+  .nav-name { font-size: 1.125rem; }
+  .nav-places { margin-right: -5px; }
+  .nav-places a { padding-inline: 5px; }
+}
+
+@media (max-width: 385px) {
+  .nav-name { font-size: 1rem; }
+  .nav-places a { padding-inline: 4px; font-size: 0.875rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
