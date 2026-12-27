@@ -1,21 +1,22 @@
-import Navbar from "./components/Navbar"
-import Home from "./components/Home"
+import Hero from './components/Hero'
+import Cinema from './components/Cinema'
+import { Chatter, ValmikiVihar, Zestro } from './components/Posters'
 import About from './components/About'
-import Skills from './components/Skills'
-import Projects from './components/Projects'
 import Contact from './components/Contact'
 
 export default function App() {
-
   return (
     <>
-      <Navbar/>
-      <Home/>
-      <About/>
-      <Skills/>
-      <Projects/>
-      <Contact/>
+      <a className="skip" href="#work">Skip to work</a>
+      <Hero />
+      <main>
+        <Cinema />
+        <ValmikiVihar />
+        <Chatter />
+        <Zestro />
+        <About />
+      </main>
+      <Contact />
     </>
   )
 }
-
