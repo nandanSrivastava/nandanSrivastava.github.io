@@ -11,23 +11,40 @@ export const links = {
 export const tools = [
   ['Frontend', 'React, Next.js, TypeScript, Redux, Tailwind CSS'],
   ['Backend and databases', 'Node.js, Express, REST APIs, MongoDB, Redis, Supabase, Firebase'],
-  ['Tools and platforms', 'Git, GitHub Actions, WordPress, Shopify, Wix'],
+  ['Tools and platforms', 'Git, GitHub Actions, Vitest, Capacitor, WordPress, Shopify, Wix'],
 ]
 
-export const past = [
+export const skills = [
   {
-    when: 'April 2026 – Present',
-    where: 'Software Engineer',
-    what: 'Developing a server-driven UI for a multi-tenant web platform with Next.js and React, so interface updates reach users without a client-side deployment.',
+    name: 'Frontend development',
+    what: 'Responsive, accessible interfaces in React, Next.js and TypeScript, built for mobile and desktop.',
   },
   {
-    when: 'June 2025 – April 2026',
-    where: 'SDE Intern, Inrext Pvt. Ltd.',
-    what: 'Developed a CRM system for lead management with React, Node.js, Express, MongoDB and Redis, including role-based access control for three user types and an analytics dashboard.',
+    name: 'Server-driven UI',
+    what: 'Interfaces whose layout and content are controlled by the backend, so updates reach users without a new release.',
   },
   {
-    when: '2021 – 2025',
-    where: 'B.Tech in Computer Science and Engineering',
-    what: 'Echelon Institute of Technology, Faridabad, Haryana.',
+    name: 'Backend and API development',
+    what: 'REST APIs in Node.js, Express and Next.js with secure authentication, role-based access control, and data models in MongoDB and PostgreSQL.',
+  },
+  {
+    name: 'Real-time features',
+    what: 'Instant messaging, online status and live updates over WebSockets with Socket.IO.',
+  },
+  {
+    name: 'Payments and bookings',
+    what: 'Razorpay checkout with verified webhooks, refunds, time-limited reservations and QR-code tickets.',
+  },
+  {
+    name: 'Web and mobile from one codebase',
+    what: 'Web applications packaged for Android and iOS with Capacitor.',
+  },
+  {
+    name: 'Forms and onboarding',
+    what: 'Multi-step registration with input validation, including country-specific tax number formats.',
+  },
+  {
+    name: 'Testing and deployment',
+    what: 'Automated tests, accessibility checks, and CI/CD pipelines with GitHub Actions. This website is deployed that way.',
   },
 ]

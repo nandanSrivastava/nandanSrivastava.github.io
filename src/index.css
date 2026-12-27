@@ -3,11 +3,7 @@
 @property --bg { syntax: '<color>'; inherits: true; initial-value: #fff; }
 @property --ink { syntax: '<color>'; inherits: true; initial-value: #14161c; }
 @property --soft { syntax: '<color>'; inherits: true; initial-value: #535a74; }
-@property --bar { syntax: '<color>'; inherits: true; initial-value: #fff; }
-@property --bar-ink { syntax: '<color>'; inherits: true; initial-value: #14161c; }
 @property --line { syntax: '<color>'; inherits: true; initial-value: #dbe0ec; }
-@property --act { syntax: '<color>'; inherits: true; initial-value: #14161c; }
-@property --on-act { syntax: '<color>'; inherits: true; initial-value: #fff; }
 
 :root {
   --bg: #fff;
@@ -27,7 +23,8 @@
   --band: clamp(96px, 13vw, 200px);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-:root { transition: --bg 0.9s, --bar 0.6s, --bar-ink 0.6s, --ink 0.6s, --soft 0.6s, --line 0.6s, --act 0.6s, --on-act 0.6s; }
+/* The menu bar and the buttons switch at once. Fading them would pass through a moment where text and background match. */
+:root { transition: --bg 0.9s, --ink 0.6s, --soft 0.6s, --line 0.6s; }
 .hero {
   --bg: #eef0f4;
   --ink: #14161c;
@@ -98,11 +95,20 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 .skip { position: fixed; left: 16px; top: -80px; z-index: 30; padding: 12px 16px; background: #fff; color: #14182b; }
 .skip:focus { top: 16px; }
 
-.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bar) 82%, transparent); backdrop-filter: blur(14px); color: var(--bar-ink); }
-.nav .wrap { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); min-height: 68px; }
-.nav a { padding-block: 10px; text-decoration: none; }
-.nav a:hover { text-decoration: underline; }
-.nav-name { margin-right: auto; font-weight: 700; font-size: 1.25rem; }
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bar) 96%, transparent); backdrop-filter: blur(14px); color: var(--bar-ink); }
+.nav::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; transform: scaleX(var(--read, 0)); transform-origin: 0 50%; }
+.nav .wrap { display: flex; align-items: center; min-height: 68px; }
+.nav a { text-decoration: none; }
+.nav-name { margin-right: auto; padding-block: 10px; font-weight: 700; font-size: 1.25rem; white-space: nowrap; }
+.nav-places { position: relative; display: flex; }
+.nav-places a { padding: 8px clamp(7px, 1.4vw, 18px); font-weight: 500; }
+.nav-frame { position: absolute; left: 0; top: 0; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.3s, translate 0.45s var(--ease), width 0.45s var(--ease);
+  --tick: linear-gradient(currentColor 0 0);
+  background: var(--tick) 0 0 / 9px 2px, var(--tick) 0 0 / 2px 9px, var(--tick) 100% 0 / 9px 2px, var(--tick) 100% 0 / 2px 9px, var(--tick) 0 100% / 9px 2px, var(--tick) 0 100% / 2px 9px, var(--tick) 100% 100% / 9px 2px, var(--tick) 100% 100% / 2px 9px;
+  background-repeat: no-repeat; }
+.nav-frame.on { opacity: 1; }
+.nav-resume { margin-left: clamp(12px, 1.6vw, 24px); padding: 7px 18px; border-radius: 99px; background: var(--bar-ink); color: var(--bar); font-weight: 600; }
+.nav-resume:hover { background: var(--content); color: #14161c; }
 
 /* Hero: a blueprint of itself, with the dark hall already waiting below it */
 .hero { --s: 0; position: relative; isolation: isolate; margin-top: -68px; padding-top: 68px; background: var(--bg); color: var(--ink); overflow: clip; }
@@ -333,11 +339,12 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 64px clamp(40px, 7vw, 112px); }
 .about h2 { font-size: clamp(2.375rem, 1.6rem + 2.8vw, 4.25rem); line-height: 1.02; }
 .about-head p { margin-top: 24px; max-width: 30em; font-size: 1.25rem; line-height: 1.5; }
-.past li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 4px 24px; padding-block: 28px; border-top: 1px solid var(--line); }
-.past li:last-child { border-bottom: 1px solid var(--line); }
-.past h3 { font-size: 1.5rem; line-height: 1.2; }
-.past p { margin-top: 8px; color: var(--soft); }
-.when { padding-top: 4px; color: var(--soft); }
+/* Stays in view beside the skills. Its parent is as tall as the list, so it stops where the list does. */
+@media (min-width: 861px) and (min-height: 640px) { .about-stay { position: sticky; top: 108px; } }
+.skills li { padding-block: 28px; border-top: 1px solid var(--line); }
+.skills li:last-child { border-bottom: 1px solid var(--line); }
+.skills h3 { font-size: 1.5rem; line-height: 1.2; }
+.skills p { margin-top: 8px; max-width: 36em; color: var(--soft); }
 .about dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(20px, 3vw, 48px); }
 .about dd { color: var(--soft); }
 dt { font-weight: 600; }
@@ -380,13 +387,19 @@ dd { margin: 0; }
   .about dl { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 379px) {
+  .nav-name { font-size: 1rem; }
+  .nav-places a { padding-inline: 5px; font-size: 0.9375rem; }
+}
+
 @media (max-width: 560px) {
+  .nav-resume { display: none; }
+  .nav-places { margin-right: -7px; }
   .demo { grid-template-columns: minmax(0, 1fr); }
   .pane { height: 340px; }
   .phone:first-child { margin-right: 32px; }
   .phone:nth-child(2) { margin: 0 0 0 32px; }
   .phone:nth-child(2) .pane { height: 400px; }
-  .past li { grid-template-columns: 1fr; }
   .ticket { min-height: 150px; }
   .ticket:has(.ticket-count) { grid-template-columns: 1fr; gap: 8px; }
   .ticket-count { border: 0; padding: 0; }

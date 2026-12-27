@@ -1,3 +1,4 @@
+import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Cinema from './components/Cinema'
 import Chatter from './components/Chatter'
@@ -11,14 +12,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#work">Skip to projects</a>
-      <nav className="nav" aria-label="Main">
-        <div className="wrap">
-          <a className="nav-name" href="#top">Nandan Kumar</a>
-          <a href="#work">Projects</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
+      <Nav />
       <Hero />
       <main>
         <Cinema />

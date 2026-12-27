@@ -22,7 +22,8 @@ npm run build    # build to dist/
 | Zestro | `src/components/Zestro.jsx` |
 | The opening: the frame that measures things, and this page's own source | `src/components/Hero.jsx`, `Inspector.jsx`, `Source.jsx` |
 | House lights and scroll effects | `src/lib/scroll.js` |
-| About text | `src/components/About.jsx` |
+| Menu bar | `src/components/Nav.jsx` |
+| About text | `src/components/About.jsx`, with the skills in `src/content.js` |
 | Colours, type and layout | `src/index.css` |
 
 ## Publish it
