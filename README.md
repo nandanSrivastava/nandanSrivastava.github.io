@@ -18,7 +18,10 @@ npm run build    # build to dist/
 | Links and tools | `src/content.js` |
 | Screenwala, the white-label cinema product | `src/components/Cinema.jsx` |
 | Its live rebranding demo | `src/components/BrandTryout.jsx`, `src/components/SeatPicker.jsx` |
-| Chatter and Zestro | `src/components/Posters.jsx` |
+| Chatter, with the two sample phones | `src/components/Chatter.jsx` |
+| Zestro | `src/components/Zestro.jsx` |
+| The opening: the frame that measures things, and this page's own source | `src/components/Hero.jsx`, `Inspector.jsx`, `Source.jsx` |
+| House lights and scroll effects | `src/lib/scroll.js` |
 | About text | `src/components/About.jsx` |
 | Colours, type and layout | `src/index.css` |
 

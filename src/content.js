@@ -9,7 +9,25 @@ export const links = {
 }
 
 export const tools = [
-  ['Building pages', 'React, Next.js, TypeScript, Tailwind CSS'],
-  ['Behind them', 'Node.js, Express, MongoDB, Supabase, Firebase'],
-  ['Site builders', 'WordPress, Shopify, Wix'],
+  ['Frontend', 'React, Next.js, TypeScript, Redux, Tailwind CSS'],
+  ['Backend and databases', 'Node.js, Express, REST APIs, MongoDB, Redis, Supabase, Firebase'],
+  ['Tools and platforms', 'Git, GitHub Actions, WordPress, Shopify, Wix'],
+]
+
+export const past = [
+  {
+    when: 'April 2026 – Present',
+    where: 'Software Engineer, Ihiva.ai',
+    what: 'Developing a server-driven UI for a multi-tenant revenue intelligence platform with Next.js and React, so interface updates reach users without a client-side deployment.',
+  },
+  {
+    when: 'June 2025 – April 2026',
+    where: 'SDE Intern, Inrext Pvt. Ltd.',
+    what: 'Developed a CRM system for lead management with React, Node.js, Express, MongoDB and Redis, including role-based access control for three user types and an analytics dashboard.',
+  },
+  {
+    when: '2021 – 2025',
+    where: 'B.Tech in Computer Science and Engineering',
+    what: 'Echelon Institute of Technology, Faridabad, Haryana.',
+  },
 ]

@@ -7,19 +7,19 @@ export default function Contact() {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(links.email)
-      setStatus('Email copied')
+      setStatus('Email address copied')
     } catch {
-      setStatus('Couldn’t copy. Select the address above instead.')
+      setStatus('Unable to copy. Please select the address above.')
     }
   }
 
   return (
-    <footer className="contact" id="contact">
+    <footer className="contact" data-c="Contact" id="contact" data-lights="off">
       <div className="wrap">
-        <h2>Have something to build? Write to me.</h2>
+        <h2>Have a project in mind? Get in touch.</h2>
         <a className="email" href={`mailto:${links.email}`}>{links.email}</a>
         <div className="actions">
-          <button className="btn" type="button" onClick={copy}>Copy email</button>
+          <button className="btn" type="button" onClick={copy}>Copy email address</button>
           <span role="status">{status}</span>
         </div>
         <ul className="social">

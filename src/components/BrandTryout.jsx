@@ -17,13 +17,13 @@ export default function BrandTryout() {
   return (
     <div className="scene">
       <div className="scene-text">
-        <h3>Put your cinema’s name on it</h3>
+        <h3>White-label branding</h3>
         <p>
-          Your name, logo and colours go on the booking site, the tickets and the emails.
-          Your customers never see mine. Try it here.
+          The booking site, tickets and emails carry the cinema’s own name, logo and colours.
+          Enter a name and choose a colour to preview it.
         </p>
         <div className="tryout">
-          <label htmlFor="cinema-name">Your cinema’s name</label>
+          <label htmlFor="cinema-name">Cinema name</label>
           <input
             id="cinema-name"
             type="text"
@@ -33,7 +33,7 @@ export default function BrandTryout() {
             onChange={(e) => setTyped(e.target.value)}
           />
           <fieldset>
-            <legend>Your colour</legend>
+            <legend>Brand colour</legend>
             {COLOURS.map((c) => (
               <label key={c.name} className="swatch" style={{ '--c': c.main }}>
                 <input type="radio" name="colour" checked={colour === c} onChange={() => setColour(c)} />

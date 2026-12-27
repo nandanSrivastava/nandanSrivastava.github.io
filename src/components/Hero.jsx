@@ -1,28 +1,56 @@
-import photo from '../assets/photo.png'
+import { Fragment, useRef, useState } from 'react'
+import photo from '../assets/photo-cut.webp'
 import { links } from '../content'
+import { usePointer, useScrolledPast } from '../lib/scroll'
+import Inspector from './Inspector'
+import Source from './Source'
+
+const headline = 'Software engineer building full-stack web applications.'.split(' ')
 
 export default function Hero() {
-  return (
-    <header>
-      <nav className="nav wrap" aria-label="Main">
-        <a className="nav-name" href="#top">Nandan Kumar</a>
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
+  const hero = useRef(null)
+  const area = useRef(null)
+  const [inspect, setInspect] = useState(false)
+  useScrolledPast(hero)
+  usePointer(hero, '.guides i')
 
-      <div className="intro wrap" id="top">
-        <div>
-          <h1>I build complete web products, from the first screen to the last payment.</h1>
-          <p>I’m Nandan Kumar, a full-stack web developer from Champaran, Bihar.</p>
+  const toggle = (e) => {
+    setInspect(e.target.checked)
+    document.documentElement.toggleAttribute('data-inspect', e.target.checked)
+  }
+
+  return (
+    <header className="hero" id="top" data-lights="stage" data-c="Hero" ref={hero}>
+      <Source />
+      <div className="wrap guides" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, i) => <i key={i} />)}
+      </div>
+
+      <div className="wrap hero-grid" ref={area}>
+        <div className="hero-text">
+          <h1 data-measure="h1" data-gap="14 10">
+            {headline.map((word, i) => <Fragment key={word}><span style={{ '--i': i }}>{word}</span> </Fragment>)}
+          </h1>
+          <p data-measure="p" data-gap="14 8">
+            I’m Nandan Kumar, a software engineer at Ihiva.ai, where I develop server-driven UI
+            with Next.js and React. I also design, develop and deploy full-stack applications
+            independently.
+          </p>
           <div className="actions">
-            <a className="btn" href="#work">See my work</a>
-            <a className="btn btn-line" href={links.resume} target="_blank" rel="noreferrer">View resume</a>
+            <a className="btn" href="#work" data-measure="a" data-gap="6 6">View projects</a>
+            <a className="btn btn-line" data-measure="a" data-gap="6 6" href={links.resume} target="_blank" rel="noreferrer">View resume</a>
           </div>
+          <label className="switch">
+            <input type="checkbox" role="switch" checked={inspect} onChange={toggle} />
+            Inspect layout and source code
+          </label>
         </div>
         <div className="portrait">
-          <img src={photo} width="440" height="456" fetchPriority="high" alt="Nandan, smiling" />
+          <div className="photo" data-measure="img">
+            <img src={photo} width="440" height="456" fetchPriority="high" alt="Nandan, smiling" />
+          </div>
         </div>
+        <Inspector area={area} />
       </div>
     </header>
   )
