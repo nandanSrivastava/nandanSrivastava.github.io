@@ -5,8 +5,7 @@ export const links = {
   telegram: 'https://t.me/shrivastava_nandan',
   linkedin: 'https://www.linkedin.com/in/nandan-shrivastava/',
   github: 'https://github.com/nandanSrivastava',
-  resume:
-    'https://drive.google.com/file/d/1VA44PEPONaHrdjuxP4y-_pP2Rd_vK9gm/view?usp=sharing',
+  resume: '/NandanResume.pdf',
 }
 
 export const tools = [
