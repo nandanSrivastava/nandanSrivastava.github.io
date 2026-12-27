@@ -29,7 +29,6 @@ export function Chatter() {
           tools="React, Node.js, Express, Socket.IO, MongoDB"
           links={[
             ['Open Chatter', 'https://chatter-frontend-five.vercel.app'],
-            ['View the server code', 'https://github.com/nandanSrivastava/chatter-backend'],
           ]}
         >
           A messaging app built from both ends. Messages land the moment they’re sent, you can
