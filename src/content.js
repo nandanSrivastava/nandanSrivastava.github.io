@@ -17,8 +17,8 @@ export const tools = [
 export const past = [
   {
     when: 'April 2026 – Present',
-    where: 'Software Engineer, Ihiva.ai',
-    what: 'Developing a server-driven UI for a multi-tenant revenue intelligence platform with Next.js and React, so interface updates reach users without a client-side deployment.',
+    where: 'Software Engineer',
+    what: 'Developing a server-driven UI for a multi-tenant web platform with Next.js and React, so interface updates reach users without a client-side deployment.',
   },
   {
     when: 'June 2025 – April 2026',
