@@ -19,7 +19,7 @@ npm run build    # build to dist/, with the content written into index.html
 | Screenwala, the white-label cinema product | `src/components/Cinema.jsx` |
 | Its live rebranding demo | `src/components/BrandTryout.jsx`, `src/components/SeatPicker.jsx` |
 | Chatter, with the two sample phones | `src/components/Chatter.jsx` |
-| Zestro | `src/components/Zestro.jsx` |
+| ServeBuddy | `src/components/ServeBuddy.jsx`, with its interactive order in `src/components/Service.jsx` |
 | The opening: the frame that measures things, and this page's own source | `src/components/Hero.jsx`, `Inspector.jsx`, `Source.jsx` |
 | House lights and scroll effects | `src/lib/scroll.js` |
 | Menu bar | `src/components/Nav.jsx` |

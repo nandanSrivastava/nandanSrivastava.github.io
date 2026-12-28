@@ -2,7 +2,7 @@ import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Cinema from './components/Cinema'
 import Chatter from './components/Chatter'
-import Zestro from './components/Zestro'
+import ServeBuddy from './components/ServeBuddy'
 import About from './components/About'
 import Contact from './components/Contact'
 import { useLights } from './lib/scroll'
@@ -17,7 +17,7 @@ export default function App() {
       <main>
         <Cinema />
         <Chatter />
-        <Zestro />
+        <ServeBuddy />
         <About />
       </main>
       <Contact />

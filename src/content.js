@@ -2,6 +2,8 @@
 export const links = {
   email: 'nandan.shri21@gmail.com',
   demo: 'mailto:nandan.shri21@gmail.com?subject=Screenwala%20demo%20for%20my%20cinema',
+  serve: 'https://servebuddy.vercel.app',
+  serveDemo: 'mailto:nandan.shri21@gmail.com?subject=ServeBuddy%20demo%20for%20my%20restaurant',
   telegram: 'https://t.me/shrivastava_nandan',
   linkedin: 'https://www.linkedin.com/in/nandan-shrivastava/',
   github: 'https://github.com/nandanSrivastava',
