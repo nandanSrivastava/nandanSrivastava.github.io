@@ -1,6 +1,8 @@
+import { useRef } from 'react'
 import app from '../App.jsx?raw'
 import hero from './Hero.jsx?raw'
 import scroll from '../lib/scroll.js?raw'
+import { useScrolledPast } from '../lib/scroll'
 
 // The real source of this page. It can't go out of date, because it's imported.
 const FILES = [scroll, hero, scroll.slice(scroll.indexOf('/** The page takes')) + app]
@@ -22,8 +24,10 @@ function colour(code) {
 const COLUMNS = FILES.map(colour)
 
 export default function Source() {
+  const box = useRef(null)
+  useScrolledPast(box)
   return (
-    <div className="source" aria-hidden="true">
+    <div className="source" aria-hidden="true" ref={box}>
       <div className="source-tilt">
         {COLUMNS.map((code, i) => <pre key={i}>{code}</pre>)}
       </div>

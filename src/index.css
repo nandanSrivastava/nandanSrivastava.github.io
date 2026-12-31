@@ -1,9 +1,10 @@
 /* The page is lit like a cinema: a bright opening, then house lights down or on.
    Everything takes its colours from here, so the whole window changes together. */
-@property --bg { syntax: '<color>'; inherits: true; initial-value: #fff; }
-@property --ink { syntax: '<color>'; inherits: true; initial-value: #14161c; }
-@property --soft { syntax: '<color>'; inherits: true; initial-value: #535a74; }
-@property --line { syntax: '<color>'; inherits: true; initial-value: #dbe0ec; }
+/* Numbers that change while scrolling reach only the elements that ask for them with "inherit".
+   Passed on to everything inside, they would make the browser restyle whole sections in every frame. */
+@property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --lit { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --read { syntax: '<number>'; inherits: false; initial-value: 0; }
 
 :root {
   --bg: #fff;
@@ -23,8 +24,6 @@
   --band: clamp(96px, 13vw, 200px);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-/* The menu bar and the buttons switch at once. Fading them would pass through a moment where text and background match. */
-:root { transition: --bg 0.9s, --ink 0.6s, --soft 0.6s, --line 0.6s; }
 .hero {
   --bg: #eef0f4;
   --ink: #14161c;
@@ -62,8 +61,9 @@
 
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; background: var(--bg); }
+/* Only this one layer fades when the light changes. Text switches at once: fading the colours of the whole page restyles all of it in every frame. */
+body::before { content: ''; position: fixed; z-index: -1; inset: 0; background: var(--bg); transition: background-color 0.4s ease-out; will-change: background-color; }
 body {
-  background: var(--bg);
   color: var(--ink);
   font: 400 1.125rem/1.6 'Anek Latin Variable', system-ui, sans-serif;
   overflow-x: clip;
@@ -101,8 +101,8 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 .skip { position: fixed; left: 16px; top: -80px; z-index: 30; padding: 12px 16px; background: #fff; color: #14182b; }
 .skip:focus { top: 16px; }
 
-.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bar) 96%, transparent); backdrop-filter: blur(14px); color: var(--bar-ink); }
-.nav::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; transform: scaleX(var(--read, 0)); transform-origin: 0 50%; }
+.nav { position: sticky; top: 0; z-index: 20; background: var(--bar); color: var(--bar-ink); }
+.nav::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; --read: inherit; transform: scaleX(var(--read)); transform-origin: 0 50%; }
 .nav .wrap { display: flex; align-items: center; min-height: 68px; }
 .nav a { text-decoration: none; }
 .nav-name { margin-right: auto; padding-block: 10px; font-weight: 700; font-size: 1.25rem; white-space: nowrap; }
@@ -117,7 +117,7 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 .nav-resume:hover { background: var(--content); color: #14161c; }
 
 /* Hero: a blueprint of itself, with the dark hall already waiting below it */
-.hero { --s: 0; position: relative; isolation: isolate; margin-top: -68px; padding-top: 68px; background: var(--bg); color: var(--ink); overflow: clip; }
+.hero { position: relative; isolation: isolate; margin-top: -68px; padding-top: 68px; background: var(--bg); color: var(--ink); overflow: clip; }
 .hero-grid, .guides { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
 .hero-grid { position: relative; min-height: clamp(520px, calc(100svh - 190px), 760px); }
 .hero-text { grid-column: 1 / 8; align-self: center; padding-block: 64px 56px; position: relative; z-index: 1; }
@@ -157,7 +157,7 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 @keyframes light { from { opacity: 0; } }
 
 /* With the switch on, the source of this very page shows behind it */
-.source { position: absolute; z-index: -2; inset: 0; overflow: hidden; perspective: 1600px; mask: linear-gradient(90deg, #0000 50%, #000 76%); animation: light 0.6s ease-out backwards; }
+.source { --s: 0; position: absolute; z-index: -2; inset: 0; overflow: hidden; perspective: 1600px; mask: linear-gradient(90deg, #0000 50%, #000 76%); animation: light 0.6s ease-out backwards; }
 .source-tilt { position: absolute; right: -16%; top: -22%; width: 84%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: start; transform: rotateX(22deg) rotateY(-14deg) rotateZ(12deg); }
 .source pre { overflow: hidden; color: #9aa1b3; font: 400 0.9375rem/1.6 var(--code); translate: 0 calc(var(--s) * -160px); }
 .source pre:nth-child(2) { margin-top: -90px; translate: 0 calc(var(--s) * 160px); }
@@ -240,7 +240,8 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 .project .tools { margin-top: 24px; font-size: 0.9375rem; }
 
 /* Screenwala: the lights go down and the screen comes on, in the visitor's own brand */
-.auditorium { --p: 0; --lit: min(1, var(--p) * 1.5); position: relative; padding: 0 var(--gutter); perspective: 1400px; overflow: clip; }
+.auditorium::before, .big-screen, .chairs { --p: inherit; --lit: min(1, var(--p) * 1.5); }
+.auditorium { position: relative; padding: 0 var(--gutter); perspective: 1400px; overflow: clip; }
 .auditorium::before { content: ''; position: absolute; left: 50%; top: 10%; width: min(110%, 1400px); height: 90%; translate: -50%; background: radial-gradient(closest-side, var(--brand), #0000); opacity: calc(var(--lit) * 0.3); transition: background 0.5s; }
 .brandbar { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin-bottom: 20px; }
 .brandbar > label { padding-top: 3px; font-weight: 600; }
@@ -439,7 +440,8 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 @keyframes land { from { opacity: 0; transform: translateY(14px) scale(0.85); } }
 
 /* ServeBuddy: a restaurant whose shutter goes up as you arrive. Inside, the lamp is lit over whoever has to act next */
-.diner { --p: 0; position: relative; margin: 0 3%; padding: 0 clamp(8px, 2.4vw, 36px); background: #bf3410; border-radius: 14px 14px 0 0; box-shadow: 0 50px 80px -50px #7a2c00; }
+.diner-sign, .diner-sign span, .diner-room, .shutter { --p: inherit; }
+.diner { position: relative; margin: 0 3%; padding: 0 clamp(8px, 2.4vw, 36px); background: #bf3410; border-radius: 14px 14px 0 0; box-shadow: 0 50px 80px -50px #7a2c00; }
 .diner-sign { display: grid; place-items: center; min-height: 66px; padding: 8px 0 2px; text-align: center; }
 .diner-sign span { padding: 0.24em 0.7em 0.1em; border-radius: 10px; background: #2c1206; color: #ffd9a8; font-size: clamp(1.375rem, 0.8rem + 1.8vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; text-shadow: 0 0 calc(var(--p) * 26px) #ff9d3d; }
 .awning { position: relative; z-index: 3; height: clamp(34px, 3.6vw, 50px); margin-inline: calc(-2% - clamp(8px, 2.4vw, 36px)); background: repeating-linear-gradient(90deg, #fff 0 5%, #d43f06 5% 10%); clip-path: polygon(2.4% 0, 97.6% 0, 100% 100%, 0 100%); mask: linear-gradient(#000 0 0) top / 100% calc(100% - 1.9vw) no-repeat, radial-gradient(ellipse 50% 100% at 50% 0, #000 98%, #0000) bottom left / 5% 2vw repeat-x; filter: drop-shadow(0 10px 10px #0004); }

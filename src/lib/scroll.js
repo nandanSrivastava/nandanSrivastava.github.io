@@ -10,9 +10,11 @@ function useFrame(ref, name, measure, atRest) {
       return
     }
     let frame = 0
+    let last = ''
     const update = () => {
       frame = 0
-      el.style.setProperty(name, Math.min(1, Math.max(0, measure(el.getBoundingClientRect(), window.innerHeight))).toFixed(3))
+      const now = Math.min(1, Math.max(0, measure(el.getBoundingClientRect(), window.innerHeight))).toFixed(3)
+      if (now !== last) el.style.setProperty(name, (last = now))
     }
     const ask = () => {
       frame ||= requestAnimationFrame(update)
@@ -56,17 +58,18 @@ export function useLights() {
   }, [])
 }
 
-/** Tells `ref` where the mouse is (--mx, -1 to 1), and each of its `strips` how near it is (--near, 0 to 1). */
-export function usePointer(ref, strips) {
+/** While the mouse is over `ref`: tells its `picture` where it is (--mx, -1 to 1), and each of its `strips` how near it is (--near, 0 to 1). */
+export function usePointer(ref, picture, strips) {
   useEffect(() => {
     if (still() || !window.matchMedia('(hover: hover)').matches) return
     const el = ref.current
+    const shown = el.querySelector(picture)
     const all = [...el.querySelectorAll(strips)]
     let frame = 0
     let x = null
     const update = () => {
       frame = 0
-      el.style.setProperty('--mx', x === null ? 0 : ((x / window.innerWidth) * 2 - 1).toFixed(3))
+      shown.style.setProperty('--mx', x === null ? 0 : ((x / window.innerWidth) * 2 - 1).toFixed(3))
       const boxes = all.map((strip) => strip.getBoundingClientRect())
       boxes.forEach((box, i) => {
         const away = x === null ? Infinity : Math.abs(x - box.left - box.width / 2)
@@ -86,10 +89,10 @@ export function usePointer(ref, strips) {
       el.removeEventListener('pointermove', move)
       el.removeEventListener('pointerleave', leave)
     }
-  }, [ref, strips])
+  }, [ref, picture, strips])
 }
 
-const PATIENCE = 12000
+const PATIENCE = 6000
 
 /**
  * Lets a scene play by itself: calls `step` every `every` ms while the scene is on screen.
@@ -113,8 +116,7 @@ export function useAuto(ref, step, every) {
     }, { rootMargin: '-20% 0px' })
     watch.observe(el)
     const tick = setInterval(() => {
-      const typing = el.contains(document.activeElement) && document.activeElement.matches('input[type=text]')
-      if (seen && !typing && !document.hidden && performance.now() - used > PATIENCE) next.current()
+      if (seen && !document.hidden && performance.now() - used > PATIENCE) next.current()
     }, every)
     const events = ['pointerdown', 'keydown', 'input']
     events.forEach((name) => el.addEventListener(name, use))

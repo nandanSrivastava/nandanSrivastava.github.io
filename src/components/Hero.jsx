@@ -1,7 +1,7 @@
 import { Fragment, useRef, useState } from 'react'
 import photo from '../assets/photo-cut.webp'
 import { links } from '../content'
-import { usePointer, useScrolledPast } from '../lib/scroll'
+import { usePointer } from '../lib/scroll'
 import Inspector from './Inspector'
 import Source from './Source'
 
@@ -11,8 +11,7 @@ export default function Hero() {
   const hero = useRef(null)
   const area = useRef(null)
   const [inspect, setInspect] = useState(false)
-  useScrolledPast(hero)
-  usePointer(hero, '.guides i')
+  usePointer(hero, '.photo img', '.guides i')
 
   const toggle = (e) => {
     setInspect(e.target.checked)

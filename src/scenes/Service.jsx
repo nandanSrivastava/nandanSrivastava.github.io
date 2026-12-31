@@ -65,7 +65,7 @@ export default function Service() {
     setCounts(FIRST)
     setStage(0)
   }
-  useAuto(room, () => (stage < 4 ? items && setStage(stage + 1) : start()), 2600)
+  useAuto(room, () => (stage < 4 && items ? setStage(stage + 1) : start()), 2600)
   const add = (i, by) => setCounts((all) => all.map((n, k) => (k === i ? Math.min(9, Math.max(0, n + by)) : n)))
 
   return (

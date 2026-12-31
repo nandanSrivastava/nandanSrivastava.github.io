@@ -16,9 +16,9 @@ export default function Auditorium() {
   const [typed, setTyped] = useState(null)
   const [at, setAt] = useState(0)
   useProgress(hall)
-  useAuto(hall, () => typed === null && setAt((n) => (n + 1) % COLOURS.length), 4200)
+  useAuto(hall, () => setAt((n) => (n + 1) % COLOURS.length), 4200)
   const colour = COLOURS[at]
-  const name = typed === null ? SAMPLES[at] : typed.trim() || 'Your Cinema'
+  const name = typed === null ? SAMPLES[at] : typed.trim() || SAMPLES[at]
 
   return (
     <div className="auditorium" ref={hall} style={{ '--brand': colour.main, '--brand-deep': colour.deep }}>
@@ -29,7 +29,7 @@ export default function Auditorium() {
           <legend className="sr">Brand colour</legend>
           {COLOURS.map((c, i) => (
             <label key={c.name} className="swatch" style={{ '--c': c.main }}>
-              <input type="radio" name="colour" checked={at === i} onChange={() => { setAt(i); setTyped(typed ?? '') }} />
+              <input type="radio" name="colour" checked={at === i} onChange={() => setAt(i)} />
               <span className="sr">{c.name}</span>
             </label>
           ))}
