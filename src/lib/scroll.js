@@ -42,7 +42,7 @@ export const useProgress = (ref) => useFrame(ref, '--p', arrival, 1)
 /** Sets --s on the element: 0 at the top of the page, 1 once it has scrolled out of sight. */
 export const useScrolledPast = (ref) => useFrame(ref, '--s', departure, 0)
 
-/** The page takes on the light of whichever [data-lights] section is at the middle of the window. */
+/** The menu bar takes on the light of whichever [data-lights] section is behind it. */
 export function useLights() {
   useEffect(() => {
     const here = new Set()
@@ -51,9 +51,9 @@ export function useLights() {
         for (const e of entries) here[e.isIntersecting ? 'add' : 'delete'](e.target)
         document.documentElement.dataset.lights = [...here].at(-1)?.dataset.lights ?? 'on'
       },
-      { rootMargin: '-50% 0px -49% 0px' },
+      { rootMargin: '0px 0px -99% 0px' },
     )
-    document.querySelectorAll('[data-lights]').forEach((el) => el !== document.documentElement && watch.observe(el))
+    document.querySelectorAll('body [data-lights]').forEach((el) => watch.observe(el))
     return () => watch.disconnect()
   }, [])
 }

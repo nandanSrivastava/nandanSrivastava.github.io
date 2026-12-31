@@ -5,7 +5,7 @@ import scroll from '../lib/scroll.js?raw'
 import { useScrolledPast } from '../lib/scroll'
 
 // The real source of this page. It can't go out of date, because it's imported.
-const FILES = [scroll, hero, scroll.slice(scroll.indexOf('/** The page takes')) + app]
+const FILES = [scroll, hero, scroll.slice(scroll.indexOf('/** The menu bar takes')) + app]
 
 const TOKENS = /(\/\*[\s\S]*?\*\/|\/\/.*|\{\/\*[\s\S]*?\*\/\})|('[^'\n]*'|"[^"\n]*"|`[^`]*`)|\b(import|from|export|default|function|const|let|return|if|for|of|new|true|false|null)\b/g
 const KINDS = ['', 'c-note', 'c-text', 'c-word']

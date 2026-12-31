@@ -1,12 +1,12 @@
 /* The page is lit like a cinema: a bright opening, then house lights down or on.
-   Everything takes its colours from here, so the whole window changes together. */
+   Each section keeps its own colours, and one light runs into the next while you scroll. Only the menu bar changes with the section. */
 /* Numbers that change while scrolling reach only the elements that ask for them with "inherit".
    Passed on to everything inside, they would make the browser restyle whole sections in every frame. */
 @property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
 @property --lit { syntax: '<number>'; inherits: false; initial-value: 0; }
 @property --read { syntax: '<number>'; inherits: false; initial-value: 0; }
 
-:root {
+:root, [data-lights='on'] {
   --bg: #fff;
   --bar: #fff;
   --bar-ink: #14161c;
@@ -21,18 +21,11 @@
   --beam: #ffc66e;
   --code: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', 'DejaVu Sans Mono', monospace;
   --gutter: clamp(20px, 5vw, 64px);
-  --band: clamp(96px, 13vw, 200px);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --blend: clamp(180px, 17vw, 260px);
 }
-.hero {
-  --bg: #eef0f4;
-  --ink: #14161c;
-  --soft: #4a4f5e;
-  --line: #d3d7e0;
-  --act: #14161c;
-  --on-act: #fff;
-}
-:root[data-lights='stage'], :root[data-lights='off'] {
+[data-lights] { --on-act: #fff; }
+[data-lights='stage'], [data-lights='off'] {
   --bg: #080c22;
   --bar: #080c22;
   --bar-ink: #f3f5ff;
@@ -42,8 +35,8 @@
   --act: #ffc66e;
   --on-act: #221500;
 }
-:root[data-lights='stage'] { --bar: #eef0f4; --bar-ink: #14161c; }
-:root[data-lights='warm'] {
+[data-lights='stage'] { --bar: #eef0f4; --bar-ink: #14161c; }
+[data-lights='warm'] {
   --bg: #fff0e4;
   --bar: #fff0e4;
   --bar-ink: #2c1206;
@@ -53,16 +46,22 @@
   --act: #b63c08;
 }
 
-:root[data-lights='hotel'] { --bg: #34102a; --bar: #34102a; --bar-ink: #fdf1f6; --ink: #fdf1f6; --soft: #dcbccb; --line: #623149; --act: #ecc777; --on-act: #2b1708; }
-:root[data-lights='cure'] { --bg: #e8f3ed; --bar: #e8f3ed; --bar-ink: #06281f; --ink: #06281f; --soft: #3f5c52; --line: #c5dbd1; --act: #0b5c46; }
-:root[data-lights='gym'] { --bg: #eceef3; --bar: #eceef3; --bar-ink: #10141f; --ink: #10141f; --soft: #4d5568; --line: #d0d5e0; --act: #10141f; }
-:root[data-lights='clue'] { --bg: #efeafc; --bar: #efeafc; --bar-ink: #1b1430; --ink: #1b1430; --soft: #564d70; --line: #d6cdf0; --act: #46309c; }
-:root[data-lights='school'] { --bg: #fafbfc; --bar: #fafbfc; --bar-ink: #1b2130; --ink: #1b2130; --soft: #505a6e; --line: #cbd9ea; --act: #0f5c3f; }
+[data-lights='hotel'] { --bg: #34102a; --bar: #34102a; --bar-ink: #fdf1f6; --ink: #fdf1f6; --soft: #dcbccb; --line: #623149; --act: #ecc777; --on-act: #2b1708; }
+[data-lights='cure'] { --bg: #e8f3ed; --bar: #e8f3ed; --bar-ink: #06281f; --ink: #06281f; --soft: #3f5c52; --line: #c5dbd1; --act: #0b5c46; }
+[data-lights='gym'] { --bg: #eceef3; --bar: #eceef3; --bar-ink: #10141f; --ink: #10141f; --soft: #4d5568; --line: #d0d5e0; --act: #10141f; }
+[data-lights='clue'] { --bg: #efeafc; --bar: #efeafc; --bar-ink: #1b1430; --ink: #1b1430; --soft: #564d70; --line: #d6cdf0; --act: #46309c; }
+[data-lights='school'] { --bg: #fafbfc; --bar: #fafbfc; --bar-ink: #1b2130; --ink: #1b2130; --soft: #505a6e; --line: #cbd9ea; --act: #0f5c3f; }
+.hero {
+  --bg: #eef0f4;
+  --ink: #14161c;
+  --soft: #4a4f5e;
+  --line: #d3d7e0;
+  --act: #14161c;
+  --on-act: #fff;
+}
 
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; background: var(--bg); }
-/* Only this one layer fades when the light changes. Text switches at once: fading the colours of the whole page restyles all of it in every frame. */
-body::before { content: ''; position: fixed; z-index: -1; inset: 0; background: var(--bg); transition: background-color 0.4s ease-out; will-change: background-color; }
 body {
   color: var(--ink);
   font: 400 1.125rem/1.6 'Anek Latin Variable', system-ui, sans-serif;
@@ -101,7 +100,7 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 .skip { position: fixed; left: 16px; top: -80px; z-index: 30; padding: 12px 16px; background: #fff; color: #14182b; }
 .skip:focus { top: 16px; }
 
-.nav { position: sticky; top: 0; z-index: 20; background: var(--bar); color: var(--bar-ink); }
+.nav { position: sticky; top: 0; z-index: 20; background: var(--bar); color: var(--bar-ink); transition: background-color 0.5s ease-in-out, color 0.2s 0.15s; }
 .nav::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; --read: inherit; transform: scaleX(var(--read)); transform-origin: 0 50%; }
 .nav .wrap { display: flex; align-items: center; min-height: 68px; }
 .nav a { text-decoration: none; }
@@ -181,7 +180,7 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 [data-inspect] .guides i { background: #9ccbf566; }
 
 /* All products side by side: the page's table of contents */
-.shelf-section { background: #eef0f4; color: #14161c; padding-block: clamp(48px, 6vw, 88px) clamp(64px, 8vw, 120px); }
+.shelf-section { background: #eef0f4; color: #14161c; padding-block: clamp(48px, 6vw, 88px) calc(var(--blend) + 24px); }
 .shelf-section h2 { max-width: 15em; margin-bottom: clamp(20px, 2.4vw, 36px); font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem); line-height: 1.04; letter-spacing: -0.03em; }
 .products { display: flex; gap: 10px; height: clamp(404px, 52svh, 480px); }
 .products li { flex: 1; min-width: 0; transition: flex-grow 0.7s var(--ease); }
@@ -222,7 +221,10 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 @keyframes hop { 0%, 55%, 100% { transform: none; } 70% { transform: translateY(-34px); } 84% { transform: none; } 90% { transform: translateY(-5px); } }
 
 /* A product takes two screens: a scene to try, then the software itself */
-.project { padding-block: clamp(64px, 6.6vw, 96px) clamp(48px, 4.6vw, 72px); }
+/* A section starts on the empty end of the one before and covers it slowly. No text stands in between,
+   so nothing has to change its colour, and the browser has nothing to compute while scrolling. The two layers overlap by 2px, or a thin line shows between them. */
+.project, .about, .contact { --top: 24px; margin-top: calc(var(--blend) * -1); padding-block: calc(var(--blend) + var(--top)) var(--blend); color: var(--ink); scroll-margin-top: calc(var(--blend) * -1);
+  background: linear-gradient(#0000, color-mix(in srgb, var(--bg) 4%, #0000) 12%, color-mix(in srgb, var(--bg) 16%, #0000) 26%, color-mix(in srgb, var(--bg) 50%, #0000) 50%, color-mix(in srgb, var(--bg) 84%, #0000) 74%, color-mix(in srgb, var(--bg) 96%, #0000) 88%, var(--bg)) top / 100% var(--blend) no-repeat, linear-gradient(var(--bg) 0 0) 0 calc(var(--blend) - 2px) no-repeat; }
 .title { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px clamp(40px, 7vw, 112px); align-items: end; }
 .title h2 { font-size: clamp(2.75rem, 1.6rem + 4vw, 5.25rem); }
 .what { display: block; margin-top: 12px; font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: var(--soft); }
@@ -553,7 +555,6 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 [data-side='left'] .shot-phone { left: auto; right: -5%; }
 
 /* About */
-.about { padding-block: calc(var(--band) * 0.8) var(--band); }
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 64px clamp(40px, 7vw, 112px); }
 .about h2 { font-size: clamp(2.375rem, 1.6rem + 2.8vw, 4.25rem); line-height: 1.02; }
 .about-head p { margin-top: 24px; max-width: 30em; font-size: 1.25rem; line-height: 1.5; }
@@ -569,7 +570,7 @@ dt { font-weight: 600; }
 dd { margin: 0; }
 
 /* Contact: lights down again */
-.contact { padding-block: var(--band) 40px; }
+.contact { padding-bottom: 40px; }
 .contact h2 { max-width: 12em; }
 .email { display: block; width: fit-content; margin-block: clamp(32px, 4vw, 56px) 28px; font-size: clamp(1.375rem, 0.7rem + 3vw, 3.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--act); text-decoration-thickness: 2px; }
 .email:hover { color: var(--ink); }
@@ -623,7 +624,7 @@ dd { margin: 0; }
   .source { mask: linear-gradient(#0000 52%, #000 74%); }
   .source-tilt { width: 230%; right: -70%; top: 30%; gap: 20px; }
 
-  .project { padding-block: 38px 26px; }
+  .project, .about, .contact { --top: 12px; }
   .title { gap: 14px; }
   .what { margin-top: 6px; }
   .title p { margin-bottom: 14px; font-size: 1.0625rem; line-height: 1.42; }

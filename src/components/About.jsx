@@ -2,7 +2,7 @@ import { skills, tools } from '../content'
 
 export default function About() {
   return (
-    <section className="about" data-c="About" id="about" aria-labelledby="about-h">
+    <section className="about" data-c="About" id="about" data-lights="on" aria-labelledby="about-h">
       <div className="wrap about-grid">
         <div className="about-head">
           <div className="about-stay">
