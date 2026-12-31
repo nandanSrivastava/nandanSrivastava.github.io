@@ -596,9 +596,11 @@ dd { margin: 0; }
 .chips span { display: grid; place-items: center; min-height: 44px; padding: 3px 14px 0; border: 1px solid #868da6; border-radius: 10px; }
 .chips :checked + span { border-color: #14161c; background: #14161c; color: #fff; }
 .chips :focus-visible + span { outline: 3px solid #14161c; outline-offset: 3px; }
-.demo-send { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.demo-send .btn { padding-inline: 22px; }
-.demo-send p { grid-column: 1 / -1; width: 100%; font-weight: 600; line-height: 1.35; }
+.demo-send { display: grid; gap: 4px; }
+.demo-send .btn { justify-content: center; }
+.demo-or { justify-self: center; display: flex; align-items: center; min-height: 44px; padding: 3px 8px 0; color: var(--soft); text-underline-offset: 0.25em; }
+.demo-or:hover { color: var(--ink); }
+.demo-send p { margin-bottom: 8px; font-weight: 600; line-height: 1.35; }
 .demo .demo-status { color: #17603a; }
 .demo-status:empty { display: none; }
 
@@ -755,8 +757,7 @@ dd { margin: 0; }
   .demo .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .demo .chips span { justify-content: center; padding-inline: 4px; text-align: center; text-wrap: balance; line-height: 1.2; }
   .demo form { gap: 14px; }
-  .demo-send { position: sticky; z-index: 1; bottom: -20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 -8px; padding: 10px 8px 16px; background: #fff; box-shadow: 0 -1px #dfe2ea; }
-  .demo-send .btn { justify-content: center; padding-inline: 4px; text-align: center; }
+  .demo-send { position: sticky; z-index: 1; bottom: -20px; margin: 0 -8px; padding: 10px 8px 8px; background: #fff; box-shadow: 0 -1px #dfe2ea; }
 }
 
 /* Leaves room for the wider stand-in font shown until ours has loaded */

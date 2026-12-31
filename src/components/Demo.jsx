@@ -27,13 +27,13 @@ function Form({ first, close }) {
   const other = f.product === OTHER
   const subject = other ? 'A new project' : `Demo of ${f.product}`
   const message = `Hello Nandan,\n\nI would like to ${other ? 'talk about a new project' : `see a demo of ${f.product}`}.\n\nName: ${f.name.trim()}${f.business.trim() ? `\nBusiness: ${f.business.trim()}` : ''}\nPreferred time: ${f.day}, ${f.time} (India time)\n`
-  const ways = {
-    mail: `mailto:${links.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`,
-    gmail: `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(links.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`,
-    telegram: `${links.telegram}?text=${encodeURIComponent(message)}`,
-  }
-  const go = (e) => {
-    if (f.name.trim()) return setStatus('Your message is written. Press send there, and I will reply to confirm the time.')
+  // Phones have a mail app. On computers it is often not set up, so Gmail opens in the browser there
+  const phone = window.matchMedia('(pointer: coarse)').matches
+  const [to, about, body] = [links.email, subject, message].map(encodeURIComponent)
+  const email = phone ? `mailto:${links.email}?subject=${about}&body=${body}` : `https://mail.google.com/mail/?view=cm&to=${to}&su=${about}&body=${body}`
+  const telegram = `${links.telegram}?text=${body}`
+  const go = (where) => (e) => {
+    if (f.name.trim()) return setStatus(`Your request is ready in ${where}. Press Send there, and I will reply to confirm the time.`)
     e.preventDefault()
     setMissing(true)
     name.current.focus()
@@ -59,12 +59,10 @@ function Form({ first, close }) {
         <legend>Preferred time (India)</legend>
         {TIMES.map((t) => <label key={t}><input type="radio" name="time" value={t} checked={f.time === t} onChange={set('time')} /><span>{t}</span></label>)}
       </fieldset>
-      <div className="demo-send" role="group" aria-label="Send your request by">
+      <div className="demo-send">
         <p role="status" className="demo-status">{status}</p>
-        {!status && <p aria-hidden="true">Send your request by</p>}
-        <a className="btn" href={ways.mail} onClick={go}>Email</a>
-        <a className="btn btn-line" href={ways.gmail} target="_blank" rel="noreferrer" onClick={go}>Gmail</a>
-        <a className="btn btn-line" href={ways.telegram} target="_blank" rel="noreferrer" onClick={go}>Telegram</a>
+        <a className="btn" href={email} {...(!phone && { target: '_blank', rel: 'noreferrer' })} onClick={go(phone ? 'your email app' : 'Gmail')}>Send by email</a>
+        <a className="demo-or" href={telegram} target="_blank" rel="noreferrer" onClick={go('Telegram')}>or send on Telegram</a>
       </div>
     </form>
   )
