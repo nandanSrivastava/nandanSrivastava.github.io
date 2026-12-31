@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { links } from '../content'
+import { useDemo } from '../lib/demo'
 
 export default function Contact() {
   const [status, setStatus] = useState('')
+  const book = useDemo()
 
   const copy = async () => {
     try {
@@ -19,7 +21,8 @@ export default function Contact() {
         <h2>Have a project in mind? Get in touch.</h2>
         <a className="email" href={`mailto:${links.email}`}>{links.email}</a>
         <div className="actions">
-          <button className="btn" type="button" onClick={copy}>Copy email address</button>
+          <button className="btn" type="button" onClick={() => book('a new project')}>Book a call</button>
+          <button className="btn btn-line" type="button" onClick={copy}>Copy email address</button>
           <span role="status">{status}</span>
         </div>
         <ul className="social">

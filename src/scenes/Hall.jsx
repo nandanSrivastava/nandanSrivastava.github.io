@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 
 const ROWS = ['G', 'F', 'E', 'D', 'C']
-const SEATS = [6, 7, 8, 9, 10, 11, 12, 13]
+const SEATS = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 const TAKEN = new Set(['G8', 'G9', 'F11', 'F12', 'F13', 'E6', 'E7', 'D10', 'C9', 'C10', 'C11'])
 const MAX = 6
 const HOLD = 8 * 60
 const list = new Intl.ListFormat('en', { type: 'conjunction' })
 
-export default function SeatPicker({ cinema, style }) {
+export default function Hall({ cinema }) {
   const [picked, setPicked] = useState(() => new Set(['E9', 'E10']))
   const [full, setFull] = useState(false)
   const [left, setLeft] = useState(HOLD)
@@ -41,12 +41,13 @@ export default function SeatPicker({ cinema, style }) {
   const lines = ROWS.map((row) => [row, SEATS.filter((n) => picked.has(row + n))]).filter(([, s]) => s.length)
 
   return (
-    <div className="hall" style={style}>
+    <div className="hall">
       <p className="hall-brand">
         <span className="hall-logo" aria-hidden="true">{[...cinema][0].toUpperCase()}</span>
         <span>{cinema}</span>
         {holding && <span className="hold" aria-hidden="true">Held for {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span>}
       </p>
+      <div className="hall-seats">
       <p className="hall-title" id="hall-h">Select your seats</p>
       <div className="screen" aria-hidden="true" />
       <div className="seats" role="group" aria-labelledby="hall-h">
@@ -73,6 +74,7 @@ export default function SeatPicker({ cinema, style }) {
           </div>
         ))}
       </div>
+      </div>
 
       <div className="ticket" role="status">
         {lines.length ? (
@@ -87,7 +89,7 @@ export default function SeatPicker({ cinema, style }) {
             </p>
           </>
         ) : (
-          <p>Select a seat to add it to your ticket.</p>
+          <p className="ticket-none">Select a seat to add it to your ticket.</p>
         )}
       </div>
     </div>

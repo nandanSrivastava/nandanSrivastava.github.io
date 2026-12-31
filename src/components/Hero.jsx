@@ -32,8 +32,9 @@ export default function Hero() {
             {headline.map((word, i) => <Fragment key={word}><span style={{ '--i': i }}>{word}</span> </Fragment>)}
           </h1>
           <p data-measure="p" data-gap="14 8">
-            I’m Nandan Kumar, a software engineer specialising in server-driven UI with Next.js
-            and React. I also design, develop and deploy full-stack applications independently.
+            I’m Nandan Kumar. I design, develop and deploy complete products with Next.js and
+            React: booking, billing and management software for hotels, restaurants, cinemas,
+            gyms, medical stores and schools.
           </p>
           <div className="actions">
             <a className="btn" href="#work" data-measure="a" data-gap="6 6">View projects</a>

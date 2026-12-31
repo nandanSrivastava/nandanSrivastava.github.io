@@ -16,10 +16,11 @@ npm run build    # build to dist/, with the content written into index.html
 | What | Where |
 | --- | --- |
 | Links and tools | `src/content.js` |
-| Screenwala, the white-label cinema product | `src/components/Cinema.jsx` |
-| Its live rebranding demo | `src/components/BrandTryout.jsx`, `src/components/SeatPicker.jsx` |
-| Chatter, with the two sample phones | `src/components/Chatter.jsx` |
-| ServeBuddy | `src/components/ServeBuddy.jsx`, with its interactive order in `src/components/Service.jsx` |
+| The products: texts, screens, facts, order | `src/products.js` |
+| Their interactive scenes | `src/scenes/`, one file for each product |
+| How a product is laid out | `src/components/Project.jsx` |
+| The row of all products under the opening | `src/components/Shelf.jsx` |
+| "Book a demo": the form and the message it writes | `src/components/Demo.jsx` |
 | The opening: the frame that measures things, and this page's own source | `src/components/Hero.jsx`, `Inspector.jsx`, `Source.jsx` |
 | House lights and scroll effects | `src/lib/scroll.js` |
 | Menu bar | `src/components/Nav.jsx` |

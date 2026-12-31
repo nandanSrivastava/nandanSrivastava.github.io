@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 export const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -56,21 +56,6 @@ export function useLights() {
   }, [])
 }
 
-/** Which child is at the middle of the window. */
-export function useActive(ref) {
-  const [active, setActive] = useState(0)
-  useEffect(() => {
-    const items = [...ref.current.children]
-    const watch = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(items.indexOf(e.target))),
-      { rootMargin: '-50% 0px -49% 0px' },
-    )
-    items.forEach((el) => watch.observe(el))
-    return () => watch.disconnect()
-  }, [ref])
-  return active
-}
-
 /** Tells `ref` where the mouse is (--mx, -1 to 1), and each of its `strips` how near it is (--near, 0 to 1). */
 export function usePointer(ref, strips) {
   useEffect(() => {
@@ -102,4 +87,41 @@ export function usePointer(ref, strips) {
       el.removeEventListener('pointerleave', leave)
     }
   }, [ref, strips])
+}
+
+const PATIENCE = 12000
+
+/**
+ * Lets a scene play by itself: calls `step` every `every` ms while the scene is on screen.
+ * It waits while somebody uses the scene, and goes on when they have left it alone.
+ */
+export function useAuto(ref, step, every) {
+  const next = useRef(step)
+  useEffect(() => {
+    next.current = step
+  })
+  useEffect(() => {
+    if (still()) return
+    const el = ref.current
+    let seen = false
+    let used = -Infinity
+    const use = () => {
+      used = performance.now()
+    }
+    const watch = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting
+    }, { rootMargin: '-20% 0px' })
+    watch.observe(el)
+    const tick = setInterval(() => {
+      const typing = el.contains(document.activeElement) && document.activeElement.matches('input[type=text]')
+      if (seen && !typing && !document.hidden && !document.documentElement.hasAttribute('data-paused') && performance.now() - used > PATIENCE) next.current()
+    }, every)
+    const events = ['pointerdown', 'keydown', 'input']
+    events.forEach((name) => el.addEventListener(name, use))
+    return () => {
+      watch.disconnect()
+      clearInterval(tick)
+      events.forEach((name) => el.removeEventListener(name, use))
+    }
+  }, [ref, every])
 }

@@ -1,9 +1,6 @@
 // Links and tools used across the page.
 export const links = {
   email: 'nandan.shri21@gmail.com',
-  demo: 'mailto:nandan.shri21@gmail.com?subject=Screenwala%20demo%20for%20my%20cinema',
-  serve: 'https://servebuddy.vercel.app',
-  serveDemo: 'mailto:nandan.shri21@gmail.com?subject=ServeBuddy%20demo%20for%20my%20restaurant',
   telegram: 'https://t.me/shrivastava_nandan',
   linkedin: 'https://www.linkedin.com/in/nandan-shrivastava/',
   github: 'https://github.com/nandanSrivastava',
@@ -31,15 +28,15 @@ export const skills = [
   },
   {
     name: 'Real-time web applications',
-    what: 'Instant messaging, online status and live updates over WebSockets with Socket.IO.',
+    what: 'Live order boards, control rooms and instant messaging, over WebSockets or efficient polling.',
   },
   {
     name: 'Payment and booking systems',
     what: 'Razorpay checkout with verified webhooks, refunds, time-limited reservations and QR-code tickets.',
   },
   {
-    name: 'Web and mobile app development',
-    what: 'Web applications packaged for Android and iOS with Capacitor.',
+    name: 'Offline-first and mobile app development',
+    what: 'Installable web apps that continue to work without internet, and apps for Android and iOS with Capacitor.',
   },
   {
     name: 'Registration and onboarding flows',

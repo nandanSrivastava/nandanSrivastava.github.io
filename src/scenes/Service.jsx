@@ -1,5 +1,5 @@
 import { Fragment, useRef, useState } from 'react'
-import { still } from '../lib/scroll'
+import { useAuto } from '../lib/scroll'
 
 // The dishes, taxes and rounding work as in ServeBuddy itself. Prices are whole rupees here.
 const COUNTRIES = {
@@ -40,6 +40,8 @@ export default function Service() {
   const kitchen = useRef(null)
   const counter = useRef(null)
   const guest = useRef(null)
+  const room = useRef(null)
+  const [said, setSaid] = useState('')
 
   const { sign, dishes, taxes, pay } = COUNTRIES[country]
   const picked = dishes.map(([name, price], i) => ({ name, price, n: counts[i] })).filter((d) => d.n)
@@ -53,24 +55,22 @@ export default function Service() {
 
   const go = (next) => {
     setStage(next)
+    setSaid(NEWS[next])
     const at = { guest, kitchen, counter }[LIT[next]].current
-    requestAnimationFrame(() => {
-      // The button just used is gone, so people on a keyboard continue at the next one
-      at.querySelector('.do')?.focus({ preventScroll: true })
-      // On a phone the three stations stand below each other
-      if (window.matchMedia('(max-width: 860px)').matches) at.scrollIntoView({ block: 'center', behavior: still() ? 'auto' : 'smooth' })
-    })
+    // The button just used is gone, so people on a keyboard continue at the next one
+    requestAnimationFrame(() => at.querySelector('.do')?.focus({ preventScroll: true }))
   }
   const start = (to = country) => {
     setCountry(to)
     setCounts(FIRST)
     setStage(0)
   }
+  useAuto(room, () => (stage < 4 ? items && setStage(stage + 1) : start()), 2600)
   const add = (i, by) => setCounts((all) => all.map((n, k) => (k === i ? Math.min(9, Math.max(0, n + by)) : n)))
 
   return (
-    <div className="service">
-      <p className="sr" role="status">{NEWS[stage]}</p>
+    <div className="service" ref={room}>
+      <p className="sr" role="status">{said}</p>
 
       <div className={`station${lit === 'guest' ? ' station-lit' : ''}`} ref={guest}>
         <Lamp on={lit === 'guest'} />
