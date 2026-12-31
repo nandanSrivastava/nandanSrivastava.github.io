@@ -598,10 +598,8 @@ dd { margin: 0; }
 .chips :focus-visible + span { outline: 3px solid #14161c; outline-offset: 3px; }
 .demo-send { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .demo-send .btn { padding-inline: 22px; }
-.demo-copy { justify-self: start; min-height: 44px; padding: 3px 6px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
 .demo-send p { grid-column: 1 / -1; width: 100%; font-weight: 600; line-height: 1.35; }
 .demo .demo-status { color: #17603a; }
-.demo .demo-status[data-bad] { color: #b3202f; }
 .demo-status:empty { display: none; }
 
 @media (max-width: 1100px) {

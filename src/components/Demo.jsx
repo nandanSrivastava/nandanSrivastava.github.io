@@ -32,24 +32,11 @@ function Form({ first, close }) {
     gmail: `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(links.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`,
     telegram: `${links.telegram}?text=${encodeURIComponent(message)}`,
   }
-  const ready = () => {
-    if (f.name.trim()) return true
+  const go = (e) => {
+    if (f.name.trim()) return setStatus('Your message is written. Press send there, and I will reply to confirm the time.')
+    e.preventDefault()
     setMissing(true)
     name.current.focus()
-    return false
-  }
-  const go = (e) => {
-    if (!ready()) return e.preventDefault()
-    setStatus('Your message is written. Press send there, and I will reply to confirm the time.')
-  }
-  const copy = async () => {
-    if (!ready()) return
-    try {
-      await navigator.clipboard.writeText(message)
-      setStatus(`Copied. Send it to ${links.email}`)
-    } catch {
-      setStatus(`Unable to copy. Please write to ${links.email}`)
-    }
   }
 
   return (
@@ -73,13 +60,12 @@ function Form({ first, close }) {
         {TIMES.map((t) => <label key={t}><input type="radio" name="time" value={t} checked={f.time === t} onChange={set('time')} /><span>{t}</span></label>)}
       </fieldset>
       <div className="demo-send" role="group" aria-label="Send your request by">
-        <p role="status" className="demo-status" data-bad={status.startsWith('Unable') || undefined}>{status}</p>
+        <p role="status" className="demo-status">{status}</p>
         {!status && <p aria-hidden="true">Send your request by</p>}
         <a className="btn" href={ways.mail} onClick={go}>Email</a>
         <a className="btn btn-line" href={ways.gmail} target="_blank" rel="noreferrer" onClick={go}>Gmail</a>
         <a className="btn btn-line" href={ways.telegram} target="_blank" rel="noreferrer" onClick={go}>Telegram</a>
       </div>
-      <button type="button" className="demo-copy" onClick={copy}>Copy the message</button>
     </form>
   )
 }
