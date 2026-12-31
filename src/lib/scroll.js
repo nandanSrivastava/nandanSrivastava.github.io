@@ -42,19 +42,28 @@ export const useProgress = (ref) => useFrame(ref, '--p', arrival, 1)
 /** Sets --s on the element: 0 at the top of the page, 1 once it has scrolled out of sight. */
 export const useScrolledPast = (ref) => useFrame(ref, '--s', departure, 0)
 
-/** The menu bar takes on the light of whichever [data-lights] section is behind it. */
+/** The menu bar takes on the light of the [data-lights] section behind it. */
 export function useLights() {
   useEffect(() => {
+    const sections = [...document.querySelectorAll('body [data-lights]')]
+    const BAR = 76
     const here = new Set()
-    const watch = new IntersectionObserver(
-      (entries) => {
+    let watch
+    const start = () => {
+      watch?.disconnect()
+      here.clear()
+      watch = new IntersectionObserver((entries) => {
         for (const e of entries) here[e.isIntersecting ? 'add' : 'delete'](e.target)
-        document.documentElement.dataset.lights = [...here].at(-1)?.dataset.lights ?? 'on'
-      },
-      { rootMargin: '0px 0px -99% 0px' },
-    )
-    document.querySelectorAll('body [data-lights]').forEach((el) => watch.observe(el))
-    return () => watch.disconnect()
+        document.documentElement.dataset.lights = sections.findLast((s) => here.has(s))?.dataset.lights ?? 'on'
+      }, { rootMargin: `0px 0px ${BAR - window.innerHeight}px` })
+      sections.forEach((s) => watch.observe(s))
+    }
+    start()
+    window.addEventListener('resize', start)
+    return () => {
+      watch.disconnect()
+      window.removeEventListener('resize', start)
+    }
   }, [])
 }
 

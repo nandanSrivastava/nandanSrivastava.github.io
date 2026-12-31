@@ -1,5 +1,5 @@
 /* The page is lit like a cinema: a bright opening, then house lights down or on.
-   Each section keeps its own colours, and one light runs into the next while you scroll. Only the menu bar changes with the section. */
+   Each section keeps its own colours. Only the menu bar changes, with the section behind it. */
 /* Numbers that change while scrolling reach only the elements that ask for them with "inherit".
    Passed on to everything inside, they would make the browser restyle whole sections in every frame. */
 @property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
@@ -22,7 +22,6 @@
   --code: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', 'DejaVu Sans Mono', monospace;
   --gutter: clamp(20px, 5vw, 64px);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --blend: clamp(180px, 17vw, 260px);
 }
 [data-lights] { --on-act: #fff; }
 [data-lights='stage'], [data-lights='off'] {
@@ -100,7 +99,7 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 .skip { position: fixed; left: 16px; top: -80px; z-index: 30; padding: 12px 16px; background: #fff; color: #14182b; }
 .skip:focus { top: 16px; }
 
-.nav { position: sticky; top: 0; z-index: 20; background: var(--bar); color: var(--bar-ink); transition: background-color 0.5s ease-in-out, color 0.2s 0.15s; }
+.nav { position: sticky; top: 0; z-index: 20; background: var(--bar); color: var(--bar-ink); transition: background-color 0.35s ease-in-out, color 0.2s 0.08s; }
 .nav::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; --read: inherit; transform: scaleX(var(--read)); transform-origin: 0 50%; }
 .nav .wrap { display: flex; align-items: center; min-height: 68px; }
 .nav a { text-decoration: none; }
@@ -180,7 +179,7 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 [data-inspect] .guides i { background: #9ccbf566; }
 
 /* All products side by side: the page's table of contents */
-.shelf-section { background: #eef0f4; color: #14161c; padding-block: clamp(48px, 6vw, 88px) calc(var(--blend) + 24px); }
+.shelf-section { background: #eef0f4; color: #14161c; padding-block: clamp(48px, 6vw, 88px) clamp(64px, 8vw, 120px); }
 .shelf-section h2 { max-width: 15em; margin-bottom: clamp(20px, 2.4vw, 36px); font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem); line-height: 1.04; letter-spacing: -0.03em; }
 .products { display: flex; gap: 10px; height: clamp(404px, 52svh, 480px); }
 .products li { flex: 1; min-width: 0; transition: flex-grow 0.7s var(--ease); }
@@ -221,10 +220,7 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 @keyframes hop { 0%, 55%, 100% { transform: none; } 70% { transform: translateY(-34px); } 84% { transform: none; } 90% { transform: translateY(-5px); } }
 
 /* A product takes two screens: a scene to try, then the software itself */
-/* A section starts on the empty end of the one before and covers it slowly. No text stands in between,
-   so nothing has to change its colour, and the browser has nothing to compute while scrolling. The two layers overlap by 2px, or a thin line shows between them. */
-.project, .about, .contact { --top: 24px; margin-top: calc(var(--blend) * -1); padding-block: calc(var(--blend) + var(--top)) var(--blend); color: var(--ink); scroll-margin-top: calc(var(--blend) * -1);
-  background: linear-gradient(#0000, color-mix(in srgb, var(--bg) 4%, #0000) 12%, color-mix(in srgb, var(--bg) 16%, #0000) 26%, color-mix(in srgb, var(--bg) 50%, #0000) 50%, color-mix(in srgb, var(--bg) 84%, #0000) 74%, color-mix(in srgb, var(--bg) 96%, #0000) 88%, var(--bg)) top / 100% var(--blend) no-repeat, linear-gradient(var(--bg) 0 0) 0 calc(var(--blend) - 2px) no-repeat; }
+.project, .about, .contact { padding-block: clamp(64px, 6.6vw, 96px); background: var(--bg); color: var(--ink); }
 .title { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px clamp(40px, 7vw, 112px); align-items: end; }
 .title h2 { font-size: clamp(2.75rem, 1.6rem + 4vw, 5.25rem); }
 .what { display: block; margin-top: 12px; font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: var(--soft); }
@@ -570,7 +566,6 @@ dt { font-weight: 600; }
 dd { margin: 0; }
 
 /* Contact: lights down again */
-.contact { padding-bottom: 40px; }
 .contact h2 { max-width: 12em; }
 .email { display: block; width: fit-content; margin-block: clamp(32px, 4vw, 56px) 28px; font-size: clamp(1.375rem, 0.7rem + 3vw, 3.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--act); text-decoration-thickness: 2px; }
 .email:hover { color: var(--ink); }
@@ -624,7 +619,7 @@ dd { margin: 0; }
   .source { mask: linear-gradient(#0000 52%, #000 74%); }
   .source-tilt { width: 230%; right: -70%; top: 30%; gap: 20px; }
 
-  .project, .about, .contact { --top: 12px; }
+  .project, .about, .contact { padding-block: 48px; }
   .title { gap: 14px; }
   .what { margin-top: 6px; }
   .title p { margin-bottom: 14px; font-size: 1.0625rem; line-height: 1.42; }
