@@ -114,7 +114,7 @@ export function useAuto(ref, step, every) {
     watch.observe(el)
     const tick = setInterval(() => {
       const typing = el.contains(document.activeElement) && document.activeElement.matches('input[type=text]')
-      if (seen && !typing && !document.hidden && !document.documentElement.hasAttribute('data-paused') && performance.now() - used > PATIENCE) next.current()
+      if (seen && !typing && !document.hidden && performance.now() - used > PATIENCE) next.current()
     }, every)
     const events = ['pointerdown', 'keydown', 'input']
     events.forEach((name) => el.addEventListener(name, use))

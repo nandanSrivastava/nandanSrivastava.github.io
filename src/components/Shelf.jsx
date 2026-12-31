@@ -23,14 +23,16 @@ const THINGS = {
   'smart-school': <span className="miniregister">{['Aarav', 'Riya', 'Kabir', 'Tanvi', 'Nisha', 'Dev'].map((n, i) => <span key={n}><i>{i + 1}</i>{n}<b>{'PPAPPP'[i]}</b></span>)}</span>,
 }
 
-/** All products side by side. One of them stands out, and it changes by itself until somebody points at one */
+const REST = 3000
+
+/** All products side by side. One of them stands out, and it changes by itself, also under a mouse that rests */
 export default function Shelf() {
   const shelf = useRef(null)
+  const mouse = useRef({ x: 0, y: 0, at: -Infinity })
   const [open, setOpen] = useState(0)
-  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
-    if (paused || still()) return
+    if (still()) return
     const el = shelf.current
     let seen = false
     const watch = new IntersectionObserver(([e]) => {
@@ -38,29 +40,29 @@ export default function Shelf() {
     }, { threshold: 0.3 })
     watch.observe(el)
     const tick = setInterval(() => {
-      if (seen && !document.hidden && !el.matches(':hover, :focus-within')) setOpen((n) => (n + 1) % products.length)
+      if (seen && !document.hidden && !el.querySelector(':focus-visible') && performance.now() - mouse.current.at > REST) setOpen((n) => (n + 1) % products.length)
     }, 2800)
     return () => {
       watch.disconnect()
       clearInterval(tick)
     }
-  }, [paused])
+  }, [])
 
-  const pause = () => {
-    setPaused(!paused)
-    document.documentElement.toggleAttribute('data-paused', !paused)
+  // Panels that move under a resting mouse also send events, so only a changed position counts
+  const point = (e, i) => {
+    const last = mouse.current
+    if (e.pointerType !== 'mouse' || (e.screenX === last.x && e.screenY === last.y)) return
+    mouse.current = { x: e.screenX, y: e.screenY, at: performance.now() }
+    setOpen(i)
   }
 
   return (
     <section className="shelf-section" id="work" data-c="Shelf" data-lights="stage" aria-labelledby="work-h">
       <div className="wrap">
-        <div className="shelf-head">
-          <h2 id="work-h">Software built for everyday business</h2>
-          <button type="button" className="pause" aria-pressed={paused} onClick={pause}>{paused ? 'Play animations' : 'Pause animations'}</button>
-        </div>
+        <h2 id="work-h">Software built for everyday business</h2>
         <ul className="products" ref={shelf}>
           {products.map((p, i) => (
-            <li key={p.id} data-id={p.id} className={i === open ? 'on' : undefined} onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(i)}>
+            <li key={p.id} data-id={p.id} className={i === open ? 'on' : undefined} onPointerMove={(e) => point(e, i)}>
               <a href={`#${p.id}`} onFocus={() => setOpen(i)}>
                 <span className="products-name">{p.name}</span>
                 <span className="products-what">{p.what}</span>
