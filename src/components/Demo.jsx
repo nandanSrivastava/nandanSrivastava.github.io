@@ -4,17 +4,9 @@ import { DemoContext } from '../lib/demo'
 import { products } from '../products'
 
 const OTHER = 'a new project'
-const TIMES = ['Morning, 10 to 12', 'Afternoon, 1 to 4', 'Evening, 6 to 9']
-const day = (d) => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })
-const comingDays = () => Array.from({ length: 6 }, (_, i) => {
-  const d = new Date()
-  d.setDate(d.getDate() + i + 1)
-  return day(d)
-})
 
 function Form({ first, close }) {
-  const [days] = useState(comingDays)
-  const [f, setF] = useState({ product: first, name: '', business: '', day: days[0], time: TIMES[0] })
+  const [f, setF] = useState({ product: first, name: '', business: '' })
   const [missing, setMissing] = useState(false)
   const [status, setStatus] = useState('')
   const name = useRef(null)
@@ -26,14 +18,14 @@ function Form({ first, close }) {
 
   const other = f.product === OTHER
   const subject = other ? 'A new project' : `Demo of ${f.product}`
-  const message = `Hello Nandan,\n\nI would like to ${other ? 'talk about a new project' : `see a demo of ${f.product}`}.\n\nName: ${f.name.trim()}${f.business.trim() ? `\nBusiness: ${f.business.trim()}` : ''}\nPreferred time: ${f.day}, ${f.time} (India time)\n`
+  const message = `Hello Nandan,\n\nI would like to ${other ? 'talk about a new project' : `see a demo of ${f.product}`}.\n\nName: ${f.name.trim()}${f.business.trim() ? `\nBusiness: ${f.business.trim()}` : ''}\n`
   // Phones have a mail app. On computers it is often not set up, so Gmail opens in the browser there
   const phone = window.matchMedia('(pointer: coarse)').matches
   const [to, about, body] = [links.email, subject, message].map(encodeURIComponent)
   const email = phone ? `mailto:${links.email}?subject=${about}&body=${body}` : `https://mail.google.com/mail/?view=cm&to=${to}&su=${about}&body=${body}`
   const telegram = `${links.telegram}?text=${body}`
   const go = (where) => (e) => {
-    if (f.name.trim()) return setStatus(`Your request is ready in ${where}. Press Send there, and I will reply to confirm the time.`)
+    if (f.name.trim()) return setStatus(`Your request is ready in ${where}. Press Send there, and I will reply to arrange a time.`)
     e.preventDefault()
     setMissing(true)
     name.current.focus()
@@ -51,14 +43,6 @@ function Form({ first, close }) {
         <label>Your name<input ref={name} type="text" autoComplete="name" maxLength={60} value={f.name} onChange={set('name')} aria-invalid={missing || undefined} aria-describedby={missing ? 'demo-missing' : undefined} />{missing && <span id="demo-missing" className="demo-missing">Enter your name</span>}</label>
         <label>Business name (optional)<input type="text" autoComplete="organization" maxLength={80} value={f.business} onChange={set('business')} /></label>
       </div>
-      <fieldset className="chips">
-        <legend>Preferred day</legend>
-        {days.map((d) => <label key={d}><input type="radio" name="day" value={d} checked={f.day === d} onChange={set('day')} /><span>{d}</span></label>)}
-      </fieldset>
-      <fieldset className="chips">
-        <legend>Preferred time (India)</legend>
-        {TIMES.map((t) => <label key={t}><input type="radio" name="time" value={t} checked={f.time === t} onChange={set('time')} /><span>{t}</span></label>)}
-      </fieldset>
       <div className="demo-send">
         <p role="status" className="demo-status">{status}</p>
         <a className="btn" href={email} {...(!phone && { target: '_blank', rel: 'noreferrer' })} onClick={go(phone ? 'your email app' : 'Gmail')}>Send by email</a>

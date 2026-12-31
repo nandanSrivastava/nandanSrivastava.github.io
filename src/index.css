@@ -402,9 +402,9 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem); line-height: 1.08; }
 .playclue p { color: #5a5174; line-height: 1.4; }
 .playclue b { display: block; margin-bottom: 8px; color: #1b1430; font-size: clamp(1.25rem, 1.05rem + 0.55vw, 1.5rem); line-height: 1.22; letter-spacing: -0.01em; }
 .playagain { min-height: 48px; padding: 3px 24px 0; border: 0; border-radius: 12px; background: #ffc233; color: #1b1430; font: inherit; font-weight: 700; cursor: pointer; }
-.playtalk fieldset, .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; border: 0; }
-.playtalk label, .chips label { position: relative; cursor: pointer; }
-.playtalk label input, .chips input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.playtalk fieldset { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; border: 0; }
+.playtalk label { position: relative; cursor: pointer; }
+.playtalk label input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .playtalk label span { display: grid; place-items: center; min-height: 44px; padding: 3px 16px 0; border-radius: 99px; background: #ffffffd9; color: #1b1430; font-weight: 600; transition: background-color 0.3s; }
 .playtalk label :checked + span { background: #1b1430; color: #fff; box-shadow: 0 0 0 2px #fff; }
 .playtalk label :focus-visible + span { outline: 3px solid #1b1430; outline-offset: 4px; }
@@ -587,15 +587,11 @@ dd { margin: 0; }
 .demo-close:hover { background: #eef0f4; }
 .demo form > p { color: var(--soft); line-height: 1.45; }
 .demo form { display: grid; gap: 18px; }
-.demo form > label, .demo-two label, .chips legend { font-weight: 600; }
+.demo form > label, .demo-two label { font-weight: 600; }
 .demo :is(select, input[type='text']) { display: block; width: 100%; min-height: 50px; margin-top: 6px; padding: 3px 14px 0; border: 1px solid #868da6; border-radius: 10px; background: #fff; color: inherit; font: inherit; font-weight: 400; }
 .demo [aria-invalid] { border-color: #b3202f; box-shadow: inset 0 0 0 1px #b3202f; }
 .demo-missing { display: block; margin-top: 4px; color: #b3202f; }
 .demo-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
-.chips legend { margin-bottom: 6px; }
-.chips span { display: grid; place-items: center; min-height: 44px; padding: 3px 14px 0; border: 1px solid #868da6; border-radius: 10px; }
-.chips :checked + span { border-color: #14161c; background: #14161c; color: #fff; }
-.chips :focus-visible + span { outline: 3px solid #14161c; outline-offset: 3px; }
 .demo-send { display: grid; gap: 4px; }
 .demo-send .btn { justify-content: center; }
 .demo-or { justify-self: center; display: flex; align-items: center; min-height: 44px; padding: 3px 8px 0; color: var(--soft); text-underline-offset: 0.25em; }
@@ -754,8 +750,6 @@ dd { margin: 0; }
   .row { gap: 3px; grid-template-columns: 0.9em repeat(8, minmax(0, 1fr)); }
   .row .seat:nth-of-type(1), .row .seat:nth-of-type(10) { display: none; }
   .demo-two { grid-template-columns: minmax(0, 1fr); }
-  .demo .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .demo .chips span { justify-content: center; padding-inline: 4px; text-align: center; text-wrap: balance; line-height: 1.2; }
   .demo form { gap: 14px; }
   .demo-send { position: sticky; z-index: 1; bottom: -20px; margin: 0 -8px; padding: 10px 8px 8px; background: #fff; box-shadow: 0 -1px #dfe2ea; }
 }
@@ -842,7 +836,6 @@ dd { margin: 0; }
 @media (max-width: 359px) {
   [data-id='gymsaarthi'] .thing { width: 100px; }
   .register :is(th, td):nth-child(3), .register :is(th, td):nth-child(4) { display: none; }
-  .demo .chips span { padding-inline: 1px; font-size: 0.9375rem; letter-spacing: -0.02em; }
   .ribbon em { padding-inline: 3px; font-size: 0.6875rem; letter-spacing: -0.02em; }
 }
 
