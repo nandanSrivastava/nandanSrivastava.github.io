@@ -746,10 +746,7 @@ dd { margin: 0; }
 @media (max-width: 560px) {
   .nav-resume { display: none; }
   .nav-places { margin-right: -7px; }
-  .brandbar > label { width: 100%; text-align: center; }
-  .brandbar input[type='text'] { flex: 1; width: 0; min-width: 0; }
   .brandbar fieldset { gap: 0; }
-  .brandbar { gap: 4px 8px; }
   .hall { padding: 12px; }
   .hall-brand { font-size: 1.125rem; flex-wrap: nowrap; padding-bottom: 8px; }
   .hold { padding-inline: 9px; font-size: 0.9375rem; }
@@ -846,12 +843,7 @@ dd { margin: 0; }
 }
 
 @media (max-width: 359px) {
-  .products { grid-auto-rows: 190px; }
-  [data-id='screenwala'] .products-what { max-width: 8em; }
-  [data-id='vedastay'] .thing { top: 98px; }
-  [data-id='curecounter'] .thing { grid-template-columns: repeat(2, 58px); gap: 8px; }
   [data-id='gymsaarthi'] .thing { width: 100px; }
-  [data-id='smart-school'] .thing { height: 74px; }
   .register :is(th, td):nth-child(3), .register :is(th, td):nth-child(4) { display: none; }
   .demo .chips span { padding-inline: 1px; font-size: 0.9375rem; letter-spacing: -0.02em; }
   .ribbon em { padding-inline: 3px; font-size: 0.6875rem; letter-spacing: -0.02em; }
@@ -860,6 +852,76 @@ dd { margin: 0; }
 @media (max-width: 385px) {
   .nav-name { font-size: 1rem; }
   .nav-places a { padding-inline: 4px; font-size: 0.875rem; }
+}
+
+/* Phones: one left edge, one right edge, and nothing on top of the text */
+@media (max-width: 860px) {
+  /* The frame fades from part to part here. Sliding, it would cross the words */
+  .inspector { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .products { grid-auto-rows: 204px; }
+  [data-id='screenwala'] .products-name { font-size: 1.625rem; }
+  [data-id='screenwala'] .products-what { max-width: 7.6em; margin-top: 6px; font-size: 1.0625rem; }
+  [data-id='screenwala'] .thing { right: 18px; bottom: 14px; width: 106px; height: 176px; }
+  [data-id='screenwala'] .thing > img { left: 0; width: 100%; border-radius: 10px; }
+  [data-id='servebuddy'] .thing { height: 100px; }
+  [data-id='servebuddy'] .thing > img { left: 0; width: 100%; border-width: 4px; border-bottom: 0; border-radius: 14px 14px 0 0; }
+  [data-id='vedastay'] .thing { top: 104px; }
+  [data-id='curecounter'] .thing { width: calc(100% - 28px); grid-template-columns: repeat(2, minmax(0, 72px)); gap: 10px; justify-content: center; }
+  [data-id='cluebuddy'] .thing { width: 106px; height: 106px; }
+  [data-id='cluebuddy'] .thing > img { bottom: 2px; }
+  [data-id='smart-school'] .thing { width: calc(100% - 28px); height: 97px; }
+  .miniregister { background-position: 26px 0; }
+  .miniregister > span { grid-template-columns: 26px 1fr auto; column-gap: 8px; padding-right: 10px; }
+}
+
+@media (max-width: 560px) {
+  .actions .btn { flex: 1 1 auto; justify-content: center; padding-inline: 16px; }
+  .actions [role='status'] { flex-basis: 100%; }
+  .switch { line-height: 1.25; }
+  .switch input { flex: none; }
+
+  .brandbar { justify-content: space-between; gap: 6px 8px; }
+  .brandbar > label { width: auto; text-align: left; }
+  .brandbar fieldset { margin-right: -9px; }
+  .brandbar input[type='text'] { order: 1; flex: 1 0 100%; }
+  .ticket { align-content: center; gap: 14px; padding-inline: 22px; }
+  .ticket-count { padding-right: 14px; font-size: 1.5rem; white-space: nowrap; }
+  .ticket-cinema { font-size: 1.125rem; }
+  .ticket p:last-child { font-size: 1rem; }
+
+  .regions span { padding-inline: 16px; white-space: nowrap; }
+  .shelf li { padding-inline: 4px; }
+  .shelf .pack { width: min(100%, 84px); aspect-ratio: 0.9; }
+  .playtalk fieldset { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; }
+  .playtalk label { grid-column: span 2; }
+  .playtalk label:nth-last-child(-n + 2) { grid-column: span 3; }
+  .playtalk label span { padding-inline: 4px; }
+  .service .do { padding-inline: 6px; line-height: 1.15; }
+  .social { justify-content: space-between; gap: 4px 10px; }
+}
+
+@media (max-width: 389px) {
+  .brandbar fieldset { margin-right: -6px; }
+  .swatch { width: 38px; }
+}
+
+@media (max-width: 359px) {
+  .switch { gap: 10px; font-size: 1rem; }
+  .brandbar > label { font-size: 1rem; }
+  .brandbar fieldset { margin-right: -3px; }
+  .swatch { width: 32px; }
+  .hall-brand { font-size: 1rem; gap: 8px; }
+  .service { padding-inline: 10px; }
+  .handset { padding-inline: 12px; border-width: 7px; }
+  .dishes li { grid-template-columns: minmax(0, 1fr) 36px 1.2em 36px; }
+  .dishes button { width: 36px; }
+  .dishes strong { font-size: 1rem; }
+  .regions span { padding-inline: 12px; font-size: 1rem; }
+  .shelf .pack { aspect-ratio: 0.86; }
+  .shelf .pack b { font-size: 0.75rem; letter-spacing: -0.03em; }
 }
 
 @media (prefers-reduced-motion: reduce) {

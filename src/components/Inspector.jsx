@@ -14,6 +14,7 @@ export default function Inspector({ area }) {
     const parts = [...root.querySelectorAll('[data-measure]')]
     let at = parts[0]
     let timer = 0
+    const narrow = window.matchMedia('(max-width: 860px)')
 
     const place = () => {
       const from = root.getBoundingClientRect()
@@ -29,6 +30,7 @@ export default function Inspector({ area }) {
     const go = (part) => {
       at = part
       place()
+      if (narrow.matches && !still()) frame.current.animate({ opacity: [0, 1] }, 350)
     }
     const tour = (stops) => {
       if (!stops.length) return
